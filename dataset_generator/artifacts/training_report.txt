@@ -1,0 +1,273 @@
+==============================================================================
+WeightShield detector - train/test evaluation
+==============================================================================
+Dataset   : dataset.csv
+Shape     : (203, 24)
+Architectures: 29 (beit_base, bert_base, convnext_tiny, deberta_v3_base, deit_base ...)
+Features  : mean, std, min, max, entropy, skewness, kurtosis, median, iqr, range, l1_norm, l2_norm, sparsity, lsb_entropy, zero_ratio, one_ratio, chi_square, pattern_score, num_layers, max_layer_entropy, mean_layer_entropy, suspicious_layer_count
+
+Feature means per class (raw space):
+                            clean (0)   tampered (1)
+mean                         0.011273       0.011273
+std                          0.576929       0.577187
+min                        -11.520761     -11.521032
+max                        118.727892     118.728330
+entropy                      5.461161       5.441828
+skewness                    49.621714      49.438380
+kurtosis                 53819.943039   53460.085341
+median                      -0.001595      -0.001593
+iqr                          0.056035       0.056305
+range                      130.248653     130.249362
+l1_norm                 300496.415295  301562.612815
+l2_norm                   1127.719345    1128.292538
+sparsity                     0.000051       0.000862
+lsb_entropy                  0.756134       0.803587
+zero_ratio                   0.628568       0.608993
+one_ratio                    0.371432       0.391007
+chi_square              673454.731659  552157.359739
+pattern_score                0.241793       0.016614
+num_layers                 269.586207     269.586207
+max_layer_entropy            7.225810       7.213000
+mean_layer_entropy           4.103895       4.106372
+suspicious_layer_count      37.275862      31.477011
+
+==============================================================================
+Feature space: RAW statistics (dataset.csv columns as specified)
+Note: these numbers are dominated by differences between the 15
+architectures, not by the tampering itself.
+==============================================================================
+Samples: 203 (clean=29, tampered=174) - features: mean, std, min, max, entropy, skewness, kurtosis, median, iqr, range, l1_norm, l2_norm, sparsity, lsb_entropy, zero_ratio, one_ratio, chi_square, pattern_score, num_layers, max_layer_entropy, mean_layer_entropy, suspicious_layer_count
+Train/test split: 142 train / 61 test (test_size=0.3, seed=42, stratified=True, train tamper rate=0.8592)
+
+------------------------------------------------------------------------------
+Random Forest classifier (500 trees, class_weight=balanced)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    0.7377
+Precision   0.8600   (tampered class)
+Recall      0.8269   (tampered class)
+F1 Score    0.8431   (tampered class)
+Weighted F1 0.7482   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              2               7
+  true tampered           9              43
+
+              precision    recall  f1-score   support
+
+   clean (0)     0.1818    0.2222    0.2000         9
+tampered (1)     0.8600    0.8269    0.8431        52
+
+    accuracy                         0.7377        61
+   macro avg     0.5209    0.5246    0.5216        61
+weighted avg     0.7599    0.7377    0.7482        61
+
+Random Forest feature importances:
+  chi_square0.1317
+  one_ratio 0.1296
+  zero_ratio0.1208
+  lsb_entropy0.1078
+  pattern_score0.1012
+  entropy   0.0503
+  skewness  0.0332
+  l1_norm   0.0318
+  mean_layer_entropy0.0300
+  kurtosis  0.0279
+  max_layer_entropy0.0251
+  median    0.0245
+  num_layers0.0232
+  sparsity  0.0217
+  mean      0.0200
+  l2_norm   0.0199
+  iqr       0.0198
+  max       0.0185
+  min       0.0184
+  std       0.0162
+  range     0.0154
+  suspicious_layer_count0.0131
+
+Detection rate per attack (Random Forest):
+          attack  samples  detected      metric
+     noise_large        9    1.0000      recall
+             lsb       10    0.9000      recall
+           clean        9    0.2222 specificity
+    noise_medium       11    0.4545      recall
+     noise_small        4    0.5000      recall
+noise_large_5pct       10    1.0000      recall
+     final_layer        8    1.0000      recall
+
+------------------------------------------------------------------------------
+Isolation Forest (unsupervised, contamination=auto)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    0.4098
+Precision   0.9000   (tampered class)
+Recall      0.3462   (tampered class)
+F1 Score    0.5000   (tampered class)
+Weighted F1 0.4675   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              7               2
+  true tampered          34              18
+
+              precision    recall  f1-score   support
+
+   clean (0)     0.1707    0.7778    0.2800         9
+tampered (1)     0.9000    0.3462    0.5000        52
+
+    accuracy                         0.4098        61
+   macro avg     0.5354    0.5620    0.3900        61
+weighted avg     0.7924    0.4098    0.4675        61
+
+------------------------------------------------------------------------------
+Isolation Forest (threshold tuned to the known tamper rate)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    0.7869
+Precision   0.8679   (tampered class)
+Recall      0.8846   (tampered class)
+F1 Score    0.8762   (tampered class)
+Weighted F1 0.7816   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              2               7
+  true tampered           6              46
+
+              precision    recall  f1-score   support
+
+   clean (0)     0.2500    0.2222    0.2353         9
+tampered (1)     0.8679    0.8846    0.8762        52
+
+    accuracy                         0.7869        61
+   macro avg     0.5590    0.5534    0.5557        61
+weighted avg     0.7768    0.7869    0.7816        61
+Tuned anomaly threshold: 0.370764
+
+==============================================================================
+Feature space: RELATIVE to the clean baseline of the same architecture
+(x - x_clean). This is the realistic weight-integrity setting: the
+original published checkpoint of that architecture is available.
+==============================================================================
+Samples: 203 (clean=29, tampered=174) - features: d_mean, d_std, d_min, d_max, d_entropy, d_skewness, d_kurtosis, d_median, d_iqr, d_range, d_l1_norm, d_l2_norm, d_sparsity, d_lsb_entropy, d_zero_ratio, d_one_ratio, d_chi_square, d_pattern_score, d_num_layers, d_max_layer_entropy, d_mean_layer_entropy, d_suspicious_layer_count
+Train/test split: 142 train / 61 test (test_size=0.3, seed=42, stratified=True, train tamper rate=0.8592)
+
+------------------------------------------------------------------------------
+Random Forest classifier (500 trees, class_weight=balanced)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    1.0000
+Precision   1.0000   (tampered class)
+Recall      1.0000   (tampered class)
+F1 Score    1.0000   (tampered class)
+Weighted F1 1.0000   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              9               0
+  true tampered           0              52
+
+              precision    recall  f1-score   support
+
+   clean (0)     1.0000    1.0000    1.0000         9
+tampered (1)     1.0000    1.0000    1.0000        52
+
+    accuracy                         1.0000        61
+   macro avg     1.0000    1.0000    1.0000        61
+weighted avg     1.0000    1.0000    1.0000        61
+
+Random Forest feature importances:
+  d_l2_norm 0.1660
+  d_l1_norm 0.1461
+  d_kurtosis0.1394
+  d_zero_ratio0.0912
+  d_one_ratio0.0896
+  d_chi_square0.0741
+  d_pattern_score0.0646
+  d_mean_layer_entropy0.0519
+  d_iqr     0.0453
+  d_entropy 0.0388
+  d_skewness0.0277
+  d_lsb_entropy0.0210
+  d_std     0.0209
+  d_max_layer_entropy0.0094
+  d_sparsity0.0059
+  d_median  0.0040
+  d_min     0.0014
+  d_range   0.0013
+  d_suspicious_layer_count0.0005
+  d_mean    0.0005
+  d_max     0.0003
+  d_num_layers0.0000
+
+Detection rate per attack (Random Forest):
+          attack  samples  detected      metric
+     noise_large        9       1.0      recall
+             lsb       10       1.0      recall
+           clean        9       1.0 specificity
+    noise_medium       11       1.0      recall
+     noise_small        4       1.0      recall
+noise_large_5pct       10       1.0      recall
+     final_layer        8       1.0      recall
+
+------------------------------------------------------------------------------
+Isolation Forest (unsupervised, contamination=auto)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    0.2131
+Precision   1.0000   (tampered class)
+Recall      0.0769   (tampered class)
+F1 Score    0.1429   (tampered class)
+Weighted F1 0.1620   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              9               0
+  true tampered          48               4
+
+              precision    recall  f1-score   support
+
+   clean (0)     0.1579    1.0000    0.2727         9
+tampered (1)     1.0000    0.0769    0.1429        52
+
+    accuracy                         0.2131        61
+   macro avg     0.5789    0.5385    0.2078        61
+weighted avg     0.8758    0.2131    0.1620        61
+
+------------------------------------------------------------------------------
+Isolation Forest (threshold tuned to the known tamper rate)
+------------------------------------------------------------------------------
+Metric      Value
+Accuracy    0.8525
+Precision   0.8525   (tampered class)
+Recall      1.0000   (tampered class)
+F1 Score    0.9204   (tampered class)
+Weighted F1 0.7846   (accounts for the class imbalance)
+
+Confusion matrix (rows = truth, cols = prediction):
+                 pred clean   pred tampered
+  true clean              0               9
+  true tampered           0              52
+
+              precision    recall  f1-score   support
+
+   clean (0)     0.0000    0.0000    0.0000         9
+tampered (1)     0.8525    1.0000    0.9204        52
+
+    accuracy                         0.8525        61
+   macro avg     0.4262    0.5000    0.4602        61
+weighted avg     0.7267    0.8525    0.7846        61
+Tuned anomaly threshold: 0.285405
+
+==============================================================================
+Summary (metrics for the tampered class)
+==============================================================================
+feature_space                           detector  accuracy  precision  recall     f1  f1_weighted
+          raw         Random Forest (supervised)    0.7377     0.8600  0.8269 0.8431       0.7482
+          raw    Isolation Forest (unsupervised)    0.4098     0.9000  0.3462 0.5000       0.4675
+          raw Isolation Forest (tuned threshold)    0.7869     0.8679  0.8846 0.8762       0.7816
+     relative         Random Forest (supervised)    1.0000     1.0000  1.0000 1.0000       1.0000
+     relative    Isolation Forest (unsupervised)    0.2131     1.0000  0.0769 0.1429       0.1620
+     relative Isolation Forest (tuned threshold)    0.8525     0.8525  1.0000 0.9204       0.7846

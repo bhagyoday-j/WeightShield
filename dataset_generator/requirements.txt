@@ -1,0 +1,24 @@
+# WeightShield dataset generator - dependencies (Python 3.11 / Google Colab).
+#
+# Google Colab already ships torch + torchvision, so there the fastest setup is:
+#   !pip install -q numpy pandas scipy scikit-learn tqdm huggingface_hub safetensors
+# Locally / for a clean environment simply use:
+#   pip install -r requirements.txt
+
+# torch + torchvision cover the CNN provider (15 CNN families).
+torch>=2.0
+torchvision>=0.15
+
+# Hugging Face hub access for the vision-transformer / NLP / LLM / audio /
+# multimodal providers. Note that `transformers` is deliberately NOT required:
+# the dataset only reads tensors (via safetensors), so no model class is ever
+# instantiated and multi-GB checkpoints stay memory friendly.
+huggingface_hub>=0.20
+safetensors>=0.4
+hf_transfer>=0.1 ; platform_system != "Windows"   # faster multi-GB downloads (Linux/macOS)
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+tqdm>=4.65

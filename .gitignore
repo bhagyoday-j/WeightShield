@@ -1,0 +1,9 @@
+# Local virtual environments / Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Hugging Face snapshot cache redirected here during large runs
+.hf_cache/
