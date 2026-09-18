@@ -16,25 +16,41 @@ is decoupled from the *how* (creating and validating dataset variants).
 from __future__ import annotations
 
 import logging
+import random
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence
 
 import torch
 
 try:  # running as a script / inside Colab (sys.path[0] == this folder)
-    from attacks.attacks import ATTACKS, DEFAULT_TAMPER_CHUNK, AttackSpec, tamper_state_dict
+    from attacks.attacks import (
+        ATTACKS,
+        DEFAULT_TAMPER_CHUNK,
+        RANDOMIZED_FAMILIES,
+        AttackSpec,
+        RandomizedAttackEngine,
+        RandomVariant,
+        tamper_state_dict,
+    )
 except ImportError:  # pragma: no cover - package style import
     from .attacks.attacks import (
         ATTACKS,
         DEFAULT_TAMPER_CHUNK,
+        RANDOMIZED_FAMILIES,
         AttackSpec,
+        RandomizedAttackEngine,
+        RandomVariant,
         tamper_state_dict,
     )
 
-try:
-    from models.sources import final_layer_keys_from_state_dict
-except ImportError:  # pragma: no cover - package style import
-    from .models.sources import final_layer_keys_from_state_dict
+
+def _final_layer_keys(state_dict: Dict[str, torch.Tensor]) -> List[str]:
+    """Discover the classifier head keys (lazy import keeps tampering light)."""
+    try:  # running as a script / inside Colab
+        from models.sources import final_layer_keys_from_state_dict
+    except ImportError:  # pragma: no cover - package style import
+        from .models.sources import final_layer_keys_from_state_dict
+    return final_layer_keys_from_state_dict(state_dict)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -57,6 +73,11 @@ class TamperedVariant:
     max_abs_delta: float = 0.0
     mean_abs_delta: float = 0.0
     target_size: int = 0
+    #: Extra per-variant record of a *randomized* attack (sampled parameters
+    #: such as ``attack_seed`` / ``target_layers``). Empty for the fixed
+    #: attacks A-H. Merged into :meth:`as_metadata` so the randomized
+    #: parameters are auditable without leaking into the dataset itself.
+    randomized_params: Dict[str, object] = field(default_factory=dict)
 
     @property
     def modified_share(self) -> float:
@@ -80,6 +101,7 @@ class TamperedVariant:
                 "target_parameters": ";".join(self.target_parameters),
             }
         )
+        record.update(self.randomized_params)
         return record
 
 
@@ -199,7 +221,7 @@ def tamper_model(
     final_layer_names = list(
         final_layer_keys
         if final_layer_keys is not None
-        else final_layer_keys_from_state_dict(dict(clean_state_dict))
+        else _final_layer_keys(dict(clean_state_dict))
     )
     if not final_layer_names:
         LOGGER.warning("could not locate the final layer of %s", model_name)
@@ -259,3 +281,104 @@ def _target_size(
             continue
         total += int(tensor.numel())
     return total
+
+
+# ---------------------------------------------------------------------------
+# Randomized variants (v3 dataset generator)
+# ---------------------------------------------------------------------------
+def randomized_tampered_variants(
+    clean_state_dict: Mapping[str, torch.Tensor],
+    model_name: str,
+    counts: Mapping[str, int],
+    seed: int = DEFAULT_SEED,
+    chunk_size: int = DEFAULT_TAMPER_CHUNK,
+    final_layer_keys: Optional[Sequence[str]] = None,
+) -> List[TamperedVariant]:
+    """Create randomized tampered variants of one model (see :mod:`attacks`).
+
+    Args:
+        clean_state_dict: Weights of the clean model, never modified.
+        model_name: Base name used to name the variants
+            (``<model>_<family>_<slot>``).
+        counts: How many variants per attack family, e.g.
+            ``{"noise": 3, "lsb": 2, ...}``.
+        seed: Run seed; the per-model parameter stream is seeded from
+            ``f"{seed}:{model_name}"`` so every model is reproducible on its
+            own (``--resume`` stays deterministic).
+        chunk_size: Elements per chunk while tampering.
+        final_layer_keys: Parameter names of the final classifier layer, used
+            by the ``final_layer`` family and excluded from the
+            ``random_layer`` family (which targets *hidden* layers).
+
+    Returns:
+        Validated :class:`TamperedVariant` objects with the sampled parameters
+        recorded in :attr:`TamperedVariant.randomized_params`.
+    """
+    final_layer_names = list(
+        final_layer_keys
+        if final_layer_keys is not None
+        else _final_layer_keys(dict(clean_state_dict))
+    )
+
+    engine = RandomizedAttackEngine(seed=seed, chunk_size=chunk_size)
+    rng = random.Random(f"{seed}:{model_name}")
+
+    variants: List[TamperedVariant] = []
+    for family, slot in engine.slot_plan(counts):
+        try:
+            random_variant = engine.build_variant(
+                clean_state_dict,
+                model_name,
+                family,
+                slot,
+                rng,
+                final_layer_keys=final_layer_names or None,
+            )
+        except Exception as exc:  # noqa: BLE001 - surfaced with context
+            raise RuntimeError(
+                f"randomized attack '{family}' slot {slot} failed for model "
+                f"'{model_name}': {exc}"
+            ) from exc
+
+        name = random_variant.name
+        delta = tensor_delta_stats(
+            clean_state_dict, random_variant.state_dict, chunk_size=chunk_size
+        )
+        params = dict(random_variant.params)
+        target_layers = str(params.get("target_layers", ""))
+        target_list = [layer for layer in target_layers.split(";") if layer]
+        variant = TamperedVariant(
+            name=name,
+            attack=AttackSpec(
+                key=f"{family}_{slot}",
+                label=f"Randomized {family} attack #{slot}",
+                description=f"Randomized {family} attack (parameters in metadata)",
+                mode={
+                    "noise": "uniform",
+                    "lsb": "lsb",
+                    "quantize": "quantize",
+                    "final_layer": "uniform",
+                    "random_layer": "uniform",
+                    "mixed": "mixed",
+                }[family],
+            ),
+            state_dict=random_variant.state_dict,
+            modified_elements=random_variant.modified_elements,
+            target_parameters=target_list,
+            l2_delta=delta["l2_delta"],
+            max_abs_delta=delta["max_abs_delta"],
+            mean_abs_delta=delta["mean_abs_delta"],
+            randomized_params=params,
+        )
+        variant.target_size = _target_size(clean_state_dict, target_list or None)
+
+        verify_variant(clean_state_dict, random_variant.state_dict, name)
+        LOGGER.info(
+            "%s: %d elements modified (L2 delta %.4g)",
+            name,
+            variant.modified_elements,
+            variant.l2_delta,
+        )
+        variants.append(variant)
+
+    return variants

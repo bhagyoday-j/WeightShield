@@ -5,7 +5,7 @@ feature_extraction.py
 Statistical feature extraction from the **weights** of a neural network.
 
 Every model is reduced to a single flat vector of floating point weights from
-which 22 descriptive statistics are computed, in four groups:
+which 27 descriptive statistics are computed, in five groups:
 
 ======================  =====================================================
 group                   features
@@ -14,6 +14,9 @@ base statistics         mean, std, min, max, entropy, skewness, kurtosis
 weight shape            median, iqr, range, l1_norm, l2_norm, sparsity
 LSB / steganography     lsb_entropy, zero_ratio, one_ratio, chi_square,
                         pattern_score
+quantization / decimal  unique_values_ratio, precision_histogram,
+                        precision_low_ratio, min_decimal_places_median,
+                        decimal_pattern_score
 per-layer               num_layers, max_layer_entropy, mean_layer_entropy,
                         suspicious_layer_count
 ======================  =====================================================
@@ -38,6 +41,37 @@ Design notes
   give ~0; repetitive embedding patterns give clearly non-zero values.
 * ``suspicious_layer_count`` counts the tensors whose LSB plane is biased
   (``one_ratio`` outside 0.45..0.55) - a layer-localised stego signature.
+* **The quantization features look at the *decimal* representation** of the
+  weights, because many steganography / weight-tampering tools manipulate least
+  significant *digits* (decimal re-quantisation, low-precision re-writing,
+  payloads encoded in the last decimal place) instead of moving the weight
+  distribution:
+
+  * ``unique_values_ratio`` - distinct values divided by the number of sampled
+    weights. Full precision float32 weights are essentially all distinct
+    (~1.0); re-quantisation collapses them onto a coarse grid, so the ratio
+    drops by orders of magnitude.
+  * ``min_decimal_places_median`` - median over the sampled weights of the
+    **smallest number of decimal places** ``p`` for which
+    ``float32(round(w, p)) == w``. A genuine float32 weight needs 13+ decimal
+    places (the binary mantissa does not terminate in decimal), while a weight
+    that was rounded to 3 decimal places is exactly reproduced by ``p <= 3``.
+  * ``precision_histogram`` - Shannon entropy (bits) of the distribution of
+    ``p`` over the buckets ``0..12`` and ``13+``. The full histogram is saved
+    for every row in ``artifacts/precision_histograms.csv`` (columns
+    ``places_0`` .. ``places_12``, ``places_13plus``).
+  * ``precision_low_ratio`` - share of weights that live on a coarse decimal
+    grid (``p <= 6``); ~0 for real checkpoints, ~1 for decimal re-quantisation.
+  * ``decimal_pattern_score`` - base-10 digital-signature test: the digit at the
+    6th significant decimal position is collected for every sampled weight and
+    compared with the uniform distribution via a chi-square statistic divided
+    by the sample size (its expectation for clean weights is ``9 / sample``,
+    i.e. ~1e-5, while structured / truncated digits score orders of magnitude
+    higher).
+
+  Exact zeros are excluded from the ``min_decimal_places_*`` /
+  ``precision_*`` features (they carry no digits; ``sparsity`` already covers
+  them) but are included in ``unique_values_ratio``.
 * The implementation is **chunked**: the flat weight vector is processed in
   blocks of ``chunk_size`` elements, so models with more than 100M parameters
   (VGG16: 138M, VGG19: 143M) can be analysed on a laptop or a free Colab
@@ -89,6 +123,15 @@ STEGO_FEATURE_COLUMNS: Tuple[str, ...] = (
     "pattern_score",
 )
 
+#: Weight-representation (quantization / decimal precision) features.
+QUANTIZATION_FEATURE_COLUMNS: Tuple[str, ...] = (
+    "unique_values_ratio",
+    "precision_histogram",
+    "precision_low_ratio",
+    "min_decimal_places_median",
+    "decimal_pattern_score",
+)
+
 #: Per-layer features (one entry per floating point tensor of the state dict).
 LAYER_FEATURE_COLUMNS: Tuple[str, ...] = (
     "num_layers",
@@ -99,8 +142,17 @@ LAYER_FEATURE_COLUMNS: Tuple[str, ...] = (
 
 #: Features (columns) produced for every row of the dataset.
 FEATURE_COLUMNS: Tuple[str, ...] = (
-    BASE_FEATURE_COLUMNS + WEIGHT_FEATURE_COLUMNS + STEGO_FEATURE_COLUMNS + LAYER_FEATURE_COLUMNS
+    BASE_FEATURE_COLUMNS
+    + WEIGHT_FEATURE_COLUMNS
+    + STEGO_FEATURE_COLUMNS
+    + QUANTIZATION_FEATURE_COLUMNS
+    + LAYER_FEATURE_COLUMNS
 )
+
+#: Key under which :func:`extract_features` exposes the *full* decimal-place
+#: histogram (a numpy array, not a dataset column). The builder writes it to
+#: ``artifacts/precision_histograms.csv``.
+PRECISION_HISTOGRAM_KEY = "_precision_hist_bins"
 
 #: Elements processed per chunk (4M float64 values ~ 32 MB).
 DEFAULT_CHUNK_SIZE = 4_000_000
@@ -128,6 +180,26 @@ SUSPICIOUS_LSB_TOLERANCE = 0.05
 #: exceeds the tolerance by pure chance ~25% of the time); at 1024 elements a
 #: 0.05 deviation is a >3 sigma event (~0.1% false positives per layer).
 SUSPICIOUS_MIN_ELEMENTS = 1024
+
+#: Deterministic subsample used by the quantization / decimal precision
+#: features (a 1M weight sample is already far more than enough to estimate a
+#: digit distribution, and it keeps the 13 rounding probes cheap: VGG19 has
+#: 143M weights, running the probe on all of them would take minutes).
+QUANTIZATION_SAMPLE_ELEMENTS = 1_000_000
+
+#: Largest number of decimal places probed per weight. A float32 mantissa does
+#: not terminate in decimal, so genuine weights almost always need far more
+#: than this and land in the saturated bucket ``MAX_DECIMAL_PLACES + 1``.
+MAX_DECIMAL_PLACES = 12
+
+#: Weights representable with at most this many decimal places sit on a coarse
+#: decimal grid - the footprint of decimal re-quantisation / digit steganography.
+COARSE_DECIMAL_PLACES = 6
+
+#: Significant decimal position used by the base-10 digital-signature test
+#: (6 significant digits is roughly the precision a 3-decimal-place re-writing
+#: destroys, while a real float32 weight still has "random" digits there).
+DECIMAL_PATTERN_DIGITS = 6
 
 
 def iter_chunks(array: np.ndarray, chunk_size: int) -> Iterator[np.ndarray]:
@@ -343,6 +415,144 @@ def compute_base_and_weight_statistics(
     }
 
 
+def _quantization_sample(flat: np.ndarray) -> np.ndarray:
+    """Deterministic subsample used by the decimal-precision features.
+
+    Up to :data:`QUANTIZATION_SAMPLE_ELEMENTS` values spread evenly over the
+    weight vector (``np.linspace`` indices - stable across runs and machines).
+    """
+    if flat.size <= QUANTIZATION_SAMPLE_ELEMENTS:
+        return flat
+    indices = np.linspace(0, flat.size - 1, QUANTIZATION_SAMPLE_ELEMENTS)
+    return flat[np.floor(indices).astype(np.int64)]
+
+
+def decimal_places_needed(values: np.ndarray) -> np.ndarray:
+    """Smallest decimal precision that reproduces each weight exactly.
+
+    For every value ``w`` the smallest ``p`` is searched for which
+    ``np.float32(np.round(w, p))`` has *exactly* the same bits as ``w``, i.e.
+    the weight is a member of the ``p``-decimal grid. Values that need more
+    than :data:`MAX_DECIMAL_PLACES` places (the normal case for a real float32
+    weight, whose binary mantissa does not terminate in decimal) are reported
+    as ``MAX_DECIMAL_PLACES + 1``.
+
+    Returns:
+        An ``int16`` array with the same shape as ``values``.
+    """
+    values = np.ascontiguousarray(np.asarray(values).reshape(-1), dtype=np.float32)
+    if values.size == 0:
+        return np.empty(0, dtype=np.int16)
+
+    exact = values.astype(np.float64)
+    target_bits = values.view(np.int32)
+    places = np.full(values.shape, MAX_DECIMAL_PLACES + 1, dtype=np.int16)
+    pending = np.ones(values.shape, dtype=bool)
+
+    for p in range(MAX_DECIMAL_PLACES + 1):
+        if not pending.any():
+            break
+        rounded = np.round(exact, p).astype(np.float32).view(np.int32)
+        hit = pending & (rounded == target_bits)
+        if hit.any():
+            places[hit] = p
+            pending &= ~hit
+    return places
+
+
+def significant_decimal_digit(
+    values: np.ndarray, digits: int = DECIMAL_PATTERN_DIGITS
+) -> np.ndarray:
+    """Digit at the ``digits``-th significant decimal position of each value.
+
+    ``0.123456789`` with ``digits=6`` yields ``6``. Used as a base-10 digital
+    signature: for genuine continuous weights the digit is essentially an
+    unbiased decimal coin flip, while re-quantised weights pin the trailing
+    positions to zero and an embedded payload biases the digit distribution.
+
+    Returns:
+        An ``int8`` array with digits in ``0..9`` (zeros in ``values`` map to 0).
+    """
+    values = np.asarray(values, dtype=np.float64).reshape(-1)
+    digits_out = np.zeros(values.shape, dtype=np.int8)
+    nonzero = values != 0.0
+    if not nonzero.any():
+        return digits_out
+
+    magnitudes = np.abs(values[nonzero])
+    exponent = np.floor(np.log10(magnitudes))
+    scaled = magnitudes / np.power(10.0, exponent - (digits - 1))
+    digits_out[nonzero] = (np.rint(scaled).astype(np.int64) % 10).astype(np.int8)
+    return digits_out
+
+
+def compute_quantization_statistics(
+    flat: np.ndarray, chunk_size: int = DEFAULT_CHUNK_SIZE
+) -> Dict[str, object]:
+    """Weight-representation features (decimal precision / quantization).
+
+    Everything is computed on a deterministic subsample of at most
+    :data:`QUANTIZATION_SAMPLE_ELEMENTS` weights; see the module docstring for
+    the meaning of each feature. Exact zeros are excluded from the decimal
+    precision statistics (they carry no digits) but kept in
+    ``unique_values_ratio``.
+
+    ``chunk_size`` is accepted for API symmetry with the other feature
+    functions: the computation runs on the already bounded subsample (≤ 1M
+    values, ~8 MB of float64 temporaries), so no chunking is required.
+
+    Returns:
+        Dict with the :data:`QUANTIZATION_FEATURE_COLUMNS` keys plus
+        :data:`PRECISION_HISTOGRAM_KEY` (the normalised ``0..13`` histogram).
+    """
+    flat = np.ascontiguousarray(np.asarray(flat).reshape(-1))
+    if flat.size == 0:
+        raise ValueError("cannot compute quantization statistics of an empty vector")
+    if flat.dtype != np.float32:
+        flat = flat.astype(np.float32)
+
+    sample = _quantization_sample(flat)
+    unique_values_ratio = float(np.unique(sample).size / sample.size)
+
+    n_buckets = MAX_DECIMAL_PLACES + 2  # places 0..12 plus the saturated bucket
+    nonzero = sample[sample != 0.0]
+    if nonzero.size == 0:  # degenerate (all-zero) tensor
+        empty = np.zeros(n_buckets, dtype=np.float64)
+        empty[-1] = 1.0
+        return {
+            "unique_values_ratio": unique_values_ratio,
+            "precision_histogram": 0.0,
+            "precision_low_ratio": 0.0,
+            "min_decimal_places_median": float(MAX_DECIMAL_PLACES + 1),
+            "decimal_pattern_score": 0.0,
+            PRECISION_HISTOGRAM_KEY: empty,
+        }
+
+    places = decimal_places_needed(nonzero)
+    counts = np.bincount(places.astype(np.int64), minlength=n_buckets).astype(np.float64)
+    ratios = counts / counts.sum()
+
+    digit_counts = np.bincount(
+        significant_decimal_digit(nonzero).astype(np.int64), minlength=10
+    ).astype(np.float64)
+    expected = digit_counts.sum() / 10.0
+    # chi-square of the decimal digit distribution divided by the sample size:
+    # E[chi2] = 9 (degrees of freedom), so unbiased digits score ~9 / n ~ 1e-5
+    # while structured / truncated digits score orders of magnitude higher.
+    decimal_pattern_score = float(
+        ((digit_counts - expected) ** 2 / expected).sum() / digit_counts.sum()
+    )
+
+    return {
+        "unique_values_ratio": unique_values_ratio,
+        "precision_histogram": histogram_entropy(ratios),
+        "precision_low_ratio": float(ratios[: COARSE_DECIMAL_PLACES + 1].sum()),
+        "min_decimal_places_median": float(np.median(places)),
+        "decimal_pattern_score": decimal_pattern_score,
+        PRECISION_HISTOGRAM_KEY: ratios,
+    }
+
+
 def compute_lsb_statistics(
     flat: np.ndarray,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
@@ -529,7 +739,8 @@ def extract_features(
         layer_features: Compute the per-layer group (needs a state dict).
 
     Returns:
-        Dict with the keys of :data:`FEATURE_COLUMNS` (22 entries).
+        Dict with the keys of :data:`FEATURE_COLUMNS` (27 entries) plus
+        :data:`PRECISION_HISTOGRAM_KEY` (the full decimal-place histogram).
     """
     if isinstance(weights, Mapping):
         flat = flatten_state_dict(weights, max_elements=max_elements)
@@ -545,6 +756,7 @@ def extract_features(
 
     features = compute_base_and_weight_statistics(flat, n_bins=n_bins, chunk_size=chunk_size)
     features.update(compute_lsb_statistics(flat, chunk_size=chunk_size))
+    features.update(compute_quantization_statistics(flat, chunk_size=chunk_size))
 
     if state_dict is not None and layer_features:
         # reuse the exact robust range the global entropy used, so the

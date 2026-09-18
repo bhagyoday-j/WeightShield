@@ -26,8 +26,9 @@ Two providers are supported:
 ``tier`` groups the models by how expensive they are to download/analyse, which
 is what ``--tier`` and ``--plan`` in ``dataset_builder.py`` operate on:
 
-* ``core``     - the recommended 30-model hackathon set (15 CNNs, 5 ViTs, 5 NLP,
-  5 LLMs): ~33 GB of downloads, 180 dataset rows.
+* ``core``     - the recommended 32-model set (17 CNNs incl. EfficientNet-B1
+  and InceptionV3, 5 ViTs, 5 NLP encoders, 5 LLMs): 14 randomized attack rows
+  per model -> 448 dataset rows (v3 preset).
 * ``extended`` - the rest of the CNN zoo plus larger/more exotic transformers.
 
 Because the core LLMs alone are ~21 GB, ``--max-size-mb`` can drop everything
@@ -50,8 +51,8 @@ LOGGER = logging.getLogger(__name__)
 #: Dataset categories (used by ``--category``).
 CATEGORIES = ("cnn", "vision_transformer", "nlp_encoder", "llm", "audio", "multimodal")
 
-#: Cost tiers (used by ``--tier``): ``core`` is the recommended hackathon set
-#: (15 CNNs + 5 ViTs + 5 NLP + 5 LLMs = 30 models), ``extended`` is everything
+#: Cost tiers (used by ``--tier``): ``core`` is the recommended set
+#: (17 CNNs + 5 ViTs + 5 NLP + 5 LLMs = 32 models), ``extended`` is everything
 #: else. Use ``--max-size-mb`` to drop the multi-GB checkpoints.
 TIERS = ("core", "extended")
 
@@ -129,7 +130,7 @@ _RAW_SPECS: List[tuple] = [
     ("mobilenet_v3_small", "tv", "mobilenet_v3_small", "mobilenet", "cnn", "extended", 2.5, 10, ""),
     ("mobilenet_v3_large", "tv", "mobilenet_v3_large", "mobilenet", "cnn", "core", 5.5, 21, ""),
     ("efficientnet_b0", "tv", "efficientnet_b0", "efficientnet", "cnn", "core", 5.3, 20, ""),
-    ("efficientnet_b1", "tv", "efficientnet_b1", "efficientnet", "cnn", "extended", 7.8, 30, "DEFAULT = IMAGENET1K_V2"),
+    ("efficientnet_b1", "tv", "efficientnet_b1", "efficientnet", "cnn", "core", 7.8, 30, "DEFAULT = IMAGENET1K_V2"),
     ("efficientnet_b2", "tv", "efficientnet_b2", "efficientnet", "cnn", "core", 9.1, 35, ""),
     ("efficientnet_b3", "tv", "efficientnet_b3", "efficientnet", "cnn", "extended", 12.2, 47, ""),
     ("efficientnet_b4", "tv", "efficientnet_b4", "efficientnet", "cnn", "extended", 19.3, 74, ""),
@@ -142,7 +143,7 @@ _RAW_SPECS: List[tuple] = [
     ("squeezenet1_1", "tv", "squeezenet1_1", "squeezenet", "cnn", "extended", 1.24, 5, ""),
     ("alexnet", "tv", "alexnet", "alexnet", "cnn", "extended", 61.1, 233, ""),
     ("googlenet", "tv", "googlenet", "googlenet", "cnn", "core", 13.0, 50, "auxiliary classifier included"),
-    ("inception_v3", "tv", "inception_v3", "googlenet", "cnn", "extended", 27.2, 104, "auxiliary classifier included"),
+    ("inception_v3", "tv", "inception_v3", "googlenet", "cnn", "core", 27.2, 104, "auxiliary classifier included"),
     ("convnext_tiny", "tv", "convnext_tiny", "convnext", "cnn", "core", 28.6, 109, ""),
     ("convnext_small", "tv", "convnext_small", "convnext", "cnn", "extended", 50.2, 192, ""),
     ("convnext_base", "tv", "convnext_base", "convnext", "cnn", "extended", 88.6, 338, ""),

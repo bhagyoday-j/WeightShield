@@ -1,0 +1,9 @@
+[
+  {
+    "model_name": "gemma_2b",
+    "provider": "huggingface",
+    "source_id": "google/gemma-2b",
+    "stage": "load/features/tampering",
+    "error": "RuntimeError: could not download 'google/gemma-2b' from the Hugging Face hub: 401 Client Error. (Request ID: Root=1-6aaabd78-09fb11f97508ad7a5e6e2eaa;e125b60b-6740-4b88-98b6-3ab5bc6b667d)\n\nCannot access gated repo for url https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json.\nAccess to model google/gemma-2b is restricted. You must have access to it and be authenticated to access it. Please log in.\nThis repository is gated: accept its licence on huggingface.co and export HF_TOKEN=<your token> before running."
+  }
+]

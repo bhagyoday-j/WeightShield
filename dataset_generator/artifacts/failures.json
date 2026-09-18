@@ -1,9 +1,23 @@
 [
   {
+    "model_name": "phi_3_mini",
+    "provider": "huggingface",
+    "source_id": "microsoft/Phi-3-mini-4k-instruct",
+    "stage": "load/features/tampering",
+    "error": "RuntimeError: could not download 'microsoft/Phi-3-mini-4k-instruct' from the Hugging Face hub: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/43fb8761888de86a41c4d0ba831f0c7e7993e20bb976967c33c730408843d0db?user_id=public&repo_id=66268dc9cd54f5fffb4e2e24&X-Xet-Session-Id=01a0ad07-0082-7ab3-8a01-09ce98826a1a&Expires=1789612913&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hvcmJzL2RlZmF1bHQvNDNmYjg3NjE4ODhkZTg2YTQxYzRkMGJhODMxZjBjN2U3OTkzZTIwYmI5NzY5NjdjMzNjNzMwNDA4ODQzZDBkYlxcP3VzZXJfaWQ9cHVibGljJnJlcG9faWQ9NjYyNjhkYzljZDU0ZjVmZmZiNGUyZTI0JlgtWGV0LVNlc3Npb24tSWQ9MDFhMGFkMDctMDA4Mi03YWIzLThhMDEtMDljZTk4ODI2YTFhIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3ODk2MTI5MTN9LCJCeXRlUmFuZ2UiOnsiRXhwZWN0ZWRIZWFkZXIiOiJieXRlcz0wLTI1OTE1MjM1LDI2MDYyMzYzLTU3OTk4ODkzIn19fV19&Signature=MEUCIQCraPJi29PZLIyIZyx2PxpBLttCmZ%7EYvVEnaR9XwFEacAIgVRIOewh3lhrustapIBtmzmNWUBk5l%7ErtjayX6zVp0Cs_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256)"
+  },
+  {
     "model_name": "gemma_2b",
     "provider": "huggingface",
     "source_id": "google/gemma-2b",
     "stage": "load/features/tampering",
-    "error": "RuntimeError: could not download 'google/gemma-2b' from the Hugging Face hub: 401 Client Error. (Request ID: Root=1-6aaabd78-09fb11f97508ad7a5e6e2eaa;e125b60b-6740-4b88-98b6-3ab5bc6b667d)\n\nCannot access gated repo for url https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json.\nAccess to model google/gemma-2b is restricted. You must have access to it and be authenticated to access it. Please log in.\nThis repository is gated: accept its licence on huggingface.co and export HF_TOKEN=<your token> before running."
+    "error": "RuntimeError: could not download 'google/gemma-2b' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed\nAn error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again."
+  },
+  {
+    "model_name": "qwen2_5_1_5b",
+    "provider": "huggingface",
+    "source_id": "Qwen/Qwen2.5-1.5B",
+    "stage": "load/features/tampering",
+    "error": "RuntimeError: could not download 'Qwen/Qwen2.5-1.5B' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed\nAn error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again."
   }
 ]

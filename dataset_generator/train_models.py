@@ -82,9 +82,11 @@ DEFAULT_ATTACK_KEYS = (
     "noise_small",
     "noise_medium",
     "noise_large",
+    "noise_large_5pct",
     "lsb",
     "final_layer",
-    "noise_large_5pct",
+    "quantize_3dp",
+    "quantize_6dp",
 )
 
 

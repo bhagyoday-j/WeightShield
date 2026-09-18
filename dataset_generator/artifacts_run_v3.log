@@ -1,0 +1,1156 @@
+06:29:43 | INFO    | provenance: 30 models (15 checkpoint files cached, V2 recipe: resnet50, resnet101, mobilenet_v2, mobilenet_v3_large) -> D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\model_provenance.csv
+06:29:43 | INFO    | processing 30 model(s)
+  cnn                   15 models  ~   0.5B params  ~  1.82 GB
+  vision_transformer     5 models  ~   0.4B params  ~  1.44 GB
+  nlp_encoder            5 models  ~   0.6B params  ~  2.39 GB
+  llm                    5 models  ~  11.6B params  ~ 23.40 GB
+  TOTAL                 30 models  ~  13.0B params  ~ 29.05 GB
+WeightShield dataset:   0%|                                               | 0/30 [00:00<?, ?model/s]WeightShield dataset:   0%|                                     | 0/30 [00:00<?, ?model/s, resnet18]06:29:43 | INFO    | ===== resnet18 (torchvision, resnet, cnn) =====
+06:29:43 | INFO    | loading pretrained weights for resnet18 ...
+06:29:43 | INFO    | resnet18: 11699132 weights analysed
+06:29:44 | INFO    | resnet18 (clean): mean=-0.0011196 std=0.0316574 entropy=5.9030
+06:29:45 | INFO    | resnet18_noise_small: 1174 elements modified (L2 delta 0.03433)
+06:29:45 | INFO    | resnet18_noise_medium: 11644 elements modified (L2 delta 1.073)
+06:29:45 | INFO    | resnet18_noise_large: 116974 elements modified (L2 delta 17.15)
+06:29:45 | INFO    | resnet18_lsb: 1169493 elements modified (L2 delta 0.009875)
+06:29:45 | INFO    | resnet18_final_layer: 513000 elements modified (L2 delta 7.164)
+06:29:45 | INFO    | resnet18_noise_large_5pct: 583817 elements modified (L2 delta 38.21)
+06:29:45 | INFO    | resnet18_quantize_3dp: 11699100 elements modified (L2 delta 0.9874)
+06:29:45 | INFO    | resnet18_quantize_6dp: 11682202 elements modified (L2 delta 0.0009871)
+06:29:47 | INFO    | resnet18_noise_small: mean=-0.00111959 std=0.0316574 entropy=5.9030 (L2 delta 0.03433)
+06:29:48 | INFO    | resnet18_noise_medium: mean=-0.00111976 std=0.0316591 entropy=5.9032 (L2 delta 1.073)
+06:29:50 | INFO    | resnet18_noise_large: mean=-0.00111847 std=0.0320502 entropy=5.9142 (L2 delta 17.15)
+06:29:51 | INFO    | resnet18_lsb: mean=-0.0011196 std=0.0316574 entropy=5.9030 (L2 delta 0.009875)
+06:29:52 | INFO    | resnet18_final_layer: mean=-0.00111918 std=0.0317259 entropy=5.8974 (L2 delta 7.164)
+06:29:54 | INFO    | resnet18_noise_large_5pct: mean=-0.0011153 std=0.03357 entropy=5.9722 (L2 delta 38.21)
+06:29:55 | INFO    | resnet18_quantize_3dp: mean=-0.00111961 std=0.0316587 entropy=5.8162 (L2 delta 0.9874)
+06:29:56 | INFO    | resnet18_quantize_6dp: mean=-0.0011196 std=0.0316574 entropy=5.9030 (L2 delta 0.0009871)
+06:29:56 | INFO    | resnet18 finished in 13.7s
+WeightShield dataset:   3%|9                            | 1/30 [00:13<06:41, 13.85s/model, resnet18]WeightShield dataset:   3%|9                            | 1/30 [00:13<06:41, 13.85s/model, resnet34]06:29:57 | INFO    | ===== resnet34 (torchvision, resnet, cnn) =====
+06:29:57 | INFO    | loading pretrained weights for resnet34 ...
+06:29:57 | INFO    | resnet34: 21814732 weights analysed
+06:29:59 | INFO    | resnet34 (clean): mean=-0.000706491 std=0.0304192 entropy=5.8592
+06:29:59 | INFO    | resnet34_noise_small: 2173 elements modified (L2 delta 0.04615)
+06:30:00 | INFO    | resnet34_noise_medium: 21708 elements modified (L2 delta 1.469)
+06:30:00 | INFO    | resnet34_noise_large: 217995 elements modified (L2 delta 23.29)
+06:30:00 | INFO    | resnet34_lsb: 2180273 elements modified (L2 delta 0.01348)
+06:30:00 | INFO    | resnet34_final_layer: 513000 elements modified (L2 delta 7.164)
+06:30:01 | INFO    | resnet34_noise_large_5pct: 1089804 elements modified (L2 delta 52.18)
+06:30:01 | INFO    | resnet34_quantize_3dp: 21814667 elements modified (L2 delta 1.348)
+06:30:01 | INFO    | resnet34_quantize_6dp: 21790668 elements modified (L2 delta 0.001348)
+06:30:03 | INFO    | resnet34_noise_small: mean=-0.000706489 std=0.0304192 entropy=5.8592 (L2 delta 0.04615)
+06:30:05 | INFO    | resnet34_noise_medium: mean=-0.000706514 std=0.030421 entropy=5.8595 (L2 delta 1.469)
+06:30:07 | INFO    | resnet34_noise_large: mean=-0.000706624 std=0.0308229 entropy=5.8551 (L2 delta 23.29)
+06:30:09 | INFO    | resnet34_lsb: mean=-0.00070649 std=0.0304192 entropy=5.8592 (L2 delta 0.01348)
+06:30:11 | INFO    | resnet34_final_layer: mean=-0.000706267 std=0.0304571 entropy=5.8517 (L2 delta 7.164)
+06:30:13 | INFO    | resnet34_noise_large_5pct: mean=-0.000710114 std=0.0324058 entropy=5.9004 (L2 delta 52.18)
+06:30:15 | INFO    | resnet34_quantize_3dp: mean=-0.000706525 std=0.0304208 entropy=5.8103 (L2 delta 1.348)
+06:30:17 | INFO    | resnet34_quantize_6dp: mean=-0.000706491 std=0.0304192 entropy=5.8592 (L2 delta 0.001348)
+06:30:17 | INFO    | resnet34 finished in 20.3s
+WeightShield dataset:   7%|#9                           | 2/30 [00:34<08:16, 17.73s/model, resnet34]WeightShield dataset:   7%|#9                           | 2/30 [00:34<08:16, 17.73s/model, resnet50]06:30:17 | INFO    | ===== resnet50 (torchvision, resnet, cnn) =====
+06:30:17 | INFO    | loading pretrained weights for resnet50 ...
+06:30:17 | INFO    | resnet50: 25610205 weights analysed
+06:30:20 | INFO    | resnet50 (clean): mean=0.000320684 std=0.283587 entropy=3.7530
+06:30:20 | INFO    | resnet50_noise_small: 2530 elements modified (L2 delta 0.04977)
+06:30:20 | INFO    | resnet50_noise_medium: 25482 elements modified (L2 delta 1.603)
+06:30:21 | INFO    | resnet50_noise_large: 256062 elements modified (L2 delta 25.26)
+06:30:21 | INFO    | resnet50_lsb: 2561178 elements modified (L2 delta 0.01461)
+06:30:21 | INFO    | resnet50_final_layer: 2049000 elements modified (L2 delta 14.32)
+06:30:22 | INFO    | resnet50_noise_large_5pct: 1280077 elements modified (L2 delta 56.58)
+06:30:22 | INFO    | resnet50_quantize_3dp: 25610102 elements modified (L2 delta 1.461)
+06:30:23 | INFO    | resnet50_quantize_6dp: 25550714 elements modified (L2 delta 0.001461)
+06:30:25 | INFO    | resnet50_noise_small: mean=0.000320682 std=0.283587 entropy=3.7530 (L2 delta 0.04977)
+06:30:28 | INFO    | resnet50_noise_medium: mean=0.000320699 std=0.283588 entropy=3.7531 (L2 delta 1.603)
+06:30:30 | INFO    | resnet50_noise_large: mean=0.000321572 std=0.283631 entropy=3.7711 (L2 delta 25.26)
+06:30:33 | INFO    | resnet50_lsb: mean=0.000320684 std=0.283587 entropy=3.7530 (L2 delta 0.01461)
+06:30:35 | INFO    | resnet50_final_layer: mean=0.000320535 std=0.283601 entropy=3.7631 (L2 delta 14.32)
+06:30:38 | INFO    | resnet50_noise_large_5pct: mean=0.00032155 std=0.283806 entropy=3.8384 (L2 delta 56.58)
+06:30:40 | INFO    | resnet50_quantize_3dp: mean=0.000320682 std=0.283588 entropy=3.7512 (L2 delta 1.461)
+06:30:42 | INFO    | resnet50_quantize_6dp: mean=0.000320684 std=0.283587 entropy=3.7530 (L2 delta 0.001461)
+06:30:42 | INFO    | resnet50 finished in 24.7s
+WeightShield dataset:  10%|##9                          | 3/30 [00:59<09:25, 20.95s/model, resnet50]WeightShield dataset:  10%|##8                         | 3/30 [00:59<09:25, 20.95s/model, resnet101]06:30:42 | INFO    | ===== resnet101 (torchvision, resnet, cnn) =====
+06:30:42 | INFO    | loading pretrained weights for resnet101 ...
+06:30:43 | INFO    | resnet101: 44654608 weights analysed
+06:30:46 | INFO    | resnet101 (clean): mean=0.000766686 std=0.235287 entropy=4.0436
+06:30:46 | INFO    | resnet101_noise_small: 4425 elements modified (L2 delta 0.06693)
+06:30:47 | INFO    | resnet101_noise_medium: 44668 elements modified (L2 delta 2.119)
+06:30:48 | INFO    | resnet101_noise_large: 446983 elements modified (L2 delta 33.4)
+06:30:49 | INFO    | resnet101_lsb: 4467688 elements modified (L2 delta 0.01929)
+06:30:49 | INFO    | resnet101_final_layer: 2049000 elements modified (L2 delta 14.32)
+06:30:50 | INFO    | resnet101_noise_large_5pct: 2230896 elements modified (L2 delta 74.7)
+06:30:51 | INFO    | resnet101_quantize_3dp: 44654401 elements modified (L2 delta 1.929)
+06:30:51 | INFO    | resnet101_quantize_6dp: 44563616 elements modified (L2 delta 0.00193)
+06:30:57 | INFO    | resnet101_noise_small: mean=0.000766685 std=0.235287 entropy=4.0436 (L2 delta 0.06693)
+06:31:00 | INFO    | resnet101_noise_medium: mean=0.000766719 std=0.235288 entropy=4.0438 (L2 delta 2.119)
+06:31:04 | INFO    | resnet101_noise_large: mean=0.000766304 std=0.23534 entropy=4.0652 (L2 delta 33.4)
+06:31:08 | INFO    | resnet101_lsb: mean=0.000766686 std=0.235287 entropy=4.0437 (L2 delta 0.01929)
+06:31:11 | INFO    | resnet101_final_layer: mean=0.0007666 std=0.235297 entropy=4.0505 (L2 delta 14.32)
+06:31:15 | INFO    | resnet101_noise_large_5pct: mean=0.000768737 std=0.235551 entropy=4.1460 (L2 delta 74.7)
+06:31:18 | INFO    | resnet101_quantize_3dp: mean=0.000766655 std=0.235288 entropy=4.0472 (L2 delta 1.929)
+06:31:21 | INFO    | resnet101_quantize_6dp: mean=0.000766686 std=0.235287 entropy=4.0436 (L2 delta 0.00193)
+06:31:21 | INFO    | resnet101 finished in 39.0s
+WeightShield dataset:  13%|###7                        | 4/30 [01:38<12:13, 28.22s/model, resnet101]WeightShield dataset:  13%|####2                           | 4/30 [01:38<12:13, 28.22s/model, vgg16]06:31:21 | INFO    | ===== vgg16 (torchvision, vgg, cnn) =====
+06:31:21 | INFO    | loading pretrained weights for vgg16 ...
+06:31:23 | INFO    | vgg16: 138357544 weights analysed
+06:31:31 | INFO    | vgg16 (clean): mean=-0.000541732 std=0.00901632 entropy=6.3077
+06:31:33 | INFO    | vgg16_noise_small: 13789 elements modified (L2 delta 0.1171)
+06:31:35 | INFO    | vgg16_noise_medium: 138528 elements modified (L2 delta 3.718)
+06:31:37 | INFO    | vgg16_noise_large: 1384242 elements modified (L2 delta 58.86)
+06:31:40 | INFO    | vgg16_lsb: 13835686 elements modified (L2 delta 0.03396)
+06:31:41 | INFO    | vgg16_final_layer: 4097000 elements modified (L2 delta 20.23)
+06:31:44 | INFO    | vgg16_noise_large_5pct: 6915767 elements modified (L2 delta 131.5)
+06:31:46 | INFO    | vgg16_quantize_3dp: 138357489 elements modified (L2 delta 3.396)
+06:31:48 | INFO    | vgg16_quantize_6dp: 138287850 elements modified (L2 delta 0.003395)
+06:31:59 | INFO    | vgg16_noise_small: mean=-0.000541733 std=0.00901633 entropy=6.3077 (L2 delta 0.1171)
+06:32:08 | INFO    | vgg16_noise_medium: mean=-0.000541718 std=0.00902187 entropy=6.3087 (L2 delta 3.718)
+06:32:20 | INFO    | vgg16_noise_large: mean=-0.000542163 std=0.0103121 entropy=5.8237 (L2 delta 58.86)
+06:32:30 | INFO    | vgg16_lsb: mean=-0.000541732 std=0.00901632 entropy=6.3077 (L2 delta 0.03396)
+06:32:38 | INFO    | vgg16_final_layer: mean=-0.00054181 std=0.00917943 entropy=6.2694 (L2 delta 20.23)
+06:32:47 | INFO    | vgg16_noise_large_5pct: mean=-0.000543538 std=0.0143641 entropy=5.4893 (L2 delta 131.5)
+06:32:57 | INFO    | vgg16_quantize_3dp: mean=-0.000541718 std=0.00902093 entropy=4.9417 (L2 delta 3.396)
+06:33:09 | INFO    | vgg16_quantize_6dp: mean=-0.000541732 std=0.00901632 entropy=6.3077 (L2 delta 0.003395)
+06:33:09 | INFO    | vgg16 finished in 108.1s
+WeightShield dataset:  17%|#####3                          | 5/30 [03:27<23:51, 57.26s/model, vgg16]WeightShield dataset:  17%|#####3                          | 5/30 [03:27<23:51, 57.26s/model, vgg19]06:33:10 | INFO    | ===== vgg19 (torchvision, vgg, cnn) =====
+06:33:10 | INFO    | loading pretrained weights for vgg19 ...
+06:33:15 | INFO    | vgg19: 143667240 weights analysed
+06:33:23 | INFO    | vgg19 (clean): mean=-0.000529792 std=0.00891552 entropy=6.3343
+06:33:25 | INFO    | vgg19_noise_small: 14311 elements modified (L2 delta 0.1188)
+06:33:27 | INFO    | vgg19_noise_medium: 143748 elements modified (L2 delta 3.796)
+06:33:30 | INFO    | vgg19_noise_large: 1437338 elements modified (L2 delta 59.92)
+06:33:32 | INFO    | vgg19_lsb: 14366746 elements modified (L2 delta 0.0346)
+06:33:33 | INFO    | vgg19_final_layer: 4097000 elements modified (L2 delta 20.23)
+06:33:36 | INFO    | vgg19_noise_large_5pct: 7181083 elements modified (L2 delta 134)
+06:33:37 | INFO    | vgg19_quantize_3dp: 143667158 elements modified (L2 delta 3.46)
+06:33:40 | INFO    | vgg19_quantize_6dp: 143595386 elements modified (L2 delta 0.00346)
+06:33:55 | INFO    | vgg19_noise_small: mean=-0.000529793 std=0.00891553 entropy=6.3343 (L2 delta 0.1188)
+06:34:06 | INFO    | vgg19_noise_medium: mean=-0.000529734 std=0.00892113 entropy=6.3353 (L2 delta 3.796)
+06:34:16 | INFO    | vgg19_noise_large: mean=-0.00052998 std=0.0102216 entropy=5.8243 (L2 delta 59.92)
+06:34:28 | INFO    | vgg19_lsb: mean=-0.000529792 std=0.00891552 entropy=6.3342 (L2 delta 0.0346)
+06:34:37 | INFO    | vgg19_final_layer: mean=-0.000529866 std=0.00907355 entropy=6.2917 (L2 delta 20.23)
+06:34:48 | INFO    | vgg19_noise_large_5pct: mean=-0.000530217 std=0.0143016 entropy=5.4713 (L2 delta 134)
+06:35:00 | INFO    | vgg19_quantize_3dp: mean=-0.000529798 std=0.00892017 entropy=4.9223 (L2 delta 3.46)
+06:35:11 | INFO    | vgg19_quantize_6dp: mean=-0.000529792 std=0.00891552 entropy=6.3343 (L2 delta 0.00346)
+06:35:11 | INFO    | vgg19 finished in 121.2s
+WeightShield dataset:  20%|######4                         | 6/30 [05:29<31:42, 79.26s/model, vgg19]WeightShield dataset:  20%|#####2                    | 6/30 [05:29<31:42, 79.26s/model, densenet121]06:35:12 | INFO    | ===== densenet121 (torchvision, densenet, cnn) =====
+06:35:12 | INFO    | loading pretrained weights for densenet121 ...
+06:35:12 | INFO    | densenet121: 8062625 weights analysed
+06:35:14 | INFO    | densenet121 (clean): mean=-0.000150592 std=0.0422278 entropy=5.8906
+06:35:14 | INFO    | densenet121_noise_small: 804 elements modified (L2 delta 0.02873)
+06:35:14 | INFO    | densenet121_noise_medium: 8045 elements modified (L2 delta 0.8949)
+06:35:14 | INFO    | densenet121_noise_large: 80626 elements modified (L2 delta 14.25)
+06:35:15 | INFO    | densenet121_lsb: 805214 elements modified (L2 delta 0.008068)
+06:35:15 | INFO    | densenet121_final_layer: 1025000 elements modified (L2 delta 10.13)
+06:35:15 | INFO    | densenet121_noise_large_5pct: 402990 elements modified (L2 delta 31.7)
+06:35:15 | INFO    | densenet121_quantize_3dp: 8062484 elements modified (L2 delta 0.7857)
+06:35:16 | INFO    | densenet121_quantize_6dp: 8049133 elements modified (L2 delta 0.0008121)
+06:35:17 | INFO    | densenet121_noise_small: mean=-0.000150594 std=0.0422278 entropy=5.8906 (L2 delta 0.02873)
+06:35:18 | INFO    | densenet121_noise_medium: mean=-0.000150679 std=0.0422289 entropy=5.8914 (L2 delta 0.8949)
+06:35:19 | INFO    | densenet121_noise_large: mean=-0.000152932 std=0.0425271 entropy=5.9017 (L2 delta 14.25)
+06:35:20 | INFO    | densenet121_lsb: mean=-0.00015059 std=0.0422278 entropy=5.8902 (L2 delta 0.008068)
+06:35:21 | INFO    | densenet121_final_layer: mean=-0.000150964 std=0.0423807 entropy=5.9946 (L2 delta 10.13)
+06:35:22 | INFO    | densenet121_noise_large_5pct: mean=-0.000153303 std=0.0436813 entropy=5.9883 (L2 delta 31.7)
+06:35:23 | INFO    | densenet121_quantize_3dp: mean=-0.000150074 std=0.0422287 entropy=5.8012 (L2 delta 0.7857)
+06:35:24 | INFO    | densenet121_quantize_6dp: mean=-0.000150591 std=0.0422278 entropy=5.8906 (L2 delta 0.0008121)
+06:35:24 | INFO    | densenet121 finished in 11.8s
+WeightShield dataset:  23%|######                    | 7/30 [05:41<21:56, 57.23s/model, densenet121]WeightShield dataset:  23%|######                    | 7/30 [05:41<21:56, 57.23s/model, densenet169]06:35:24 | INFO    | ===== densenet169 (torchvision, densenet, cnn) =====
+06:35:24 | INFO    | loading pretrained weights for densenet169 ...
+06:35:24 | INFO    | densenet169: 14308049 weights analysed
+06:35:26 | INFO    | densenet169 (clean): mean=-7.32059e-05 std=0.0304775 entropy=5.6407
+06:35:27 | INFO    | densenet169_noise_small: 1435 elements modified (L2 delta 0.03836)
+06:35:27 | INFO    | densenet169_noise_medium: 14235 elements modified (L2 delta 1.197)
+06:35:28 | INFO    | densenet169_noise_large: 143052 elements modified (L2 delta 18.94)
+06:35:28 | INFO    | densenet169_lsb: 1429882 elements modified (L2 delta 0.01054)
+06:35:28 | INFO    | densenet169_final_layer: 1665000 elements modified (L2 delta 12.91)
+06:35:29 | INFO    | densenet169_noise_large_5pct: 714356 elements modified (L2 delta 42.24)
+06:35:29 | INFO    | densenet169_quantize_3dp: 14307859 elements modified (L2 delta 1.011)
+06:35:29 | INFO    | densenet169_quantize_6dp: 14290754 elements modified (L2 delta 0.001068)
+06:35:31 | INFO    | densenet169_noise_small: mean=-7.32105e-05 std=0.0304775 entropy=5.6407 (L2 delta 0.03836)
+06:35:33 | INFO    | densenet169_noise_medium: mean=-7.32998e-05 std=0.0304791 entropy=5.6412 (L2 delta 1.197)
+06:35:35 | INFO    | densenet169_noise_large: mean=-7.50455e-05 std=0.0308861 entropy=5.6508 (L2 delta 18.94)
+06:35:37 | INFO    | densenet169_lsb: mean=-7.32024e-05 std=0.0304775 entropy=5.6412 (L2 delta 0.01054)
+06:35:39 | INFO    | densenet169_final_layer: mean=-7.32034e-05 std=0.0306677 entropy=5.8042 (L2 delta 12.91)
+06:35:41 | INFO    | densenet169_noise_large_5pct: mean=-7.318e-05 std=0.0324602 entropy=5.7248 (L2 delta 42.24)
+06:35:42 | INFO    | densenet169_quantize_3dp: mean=-7.30059e-05 std=0.0304785 entropy=5.5946 (L2 delta 1.011)
+06:35:44 | INFO    | densenet169_quantize_6dp: mean=-7.32055e-05 std=0.0304775 entropy=5.6406 (L2 delta 0.001068)
+06:35:44 | INFO    | densenet169 finished in 20.5s
+WeightShield dataset:  27%|######9                   | 8/30 [06:01<16:43, 45.59s/model, densenet169]WeightShield dataset:  27%|######6                  | 8/30 [06:01<16:43, 45.59s/model, mobilenet_v2]06:35:44 | INFO    | ===== mobilenet_v2 (torchvision, mobilenet, cnn) =====
+06:35:44 | INFO    | loading pretrained weights for mobilenet_v2 ...
+06:35:45 | INFO    | mobilenet_v2: 3539036 weights analysed
+06:35:45 | INFO    | mobilenet_v2 (clean): mean=0.047302 std=1.24327 entropy=2.1626
+06:35:45 | INFO    | mobilenet_v2_noise_small: 372 elements modified (L2 delta 0.01864)
+06:35:45 | INFO    | mobilenet_v2_noise_medium: 3585 elements modified (L2 delta 0.6051)
+06:35:45 | INFO    | mobilenet_v2_noise_large: 35288 elements modified (L2 delta 9.391)
+06:35:46 | INFO    | mobilenet_v2_lsb: 353323 elements modified (L2 delta 0.00543)
+06:35:46 | INFO    | mobilenet_v2_final_layer: 1281000 elements modified (L2 delta 11.32)
+06:35:46 | INFO    | mobilenet_v2_noise_large_5pct: 176997 elements modified (L2 delta 21.04)
+06:35:46 | INFO    | mobilenet_v2_quantize_3dp: 3538949 elements modified (L2 delta 0.5426)
+06:35:46 | INFO    | mobilenet_v2_quantize_6dp: 3513758 elements modified (L2 delta 0.0005442)
+06:35:47 | INFO    | mobilenet_v2_noise_small: mean=0.047302 std=1.24327 entropy=2.1626 (L2 delta 0.01864)
+06:35:47 | INFO    | mobilenet_v2_noise_medium: mean=0.0473022 std=1.24327 entropy=2.1626 (L2 delta 0.6051)
+06:35:48 | INFO    | mobilenet_v2_noise_large: mean=0.0473072 std=1.24328 entropy=2.1669 (L2 delta 9.391)
+06:35:48 | INFO    | mobilenet_v2_lsb: mean=0.047302 std=1.24327 entropy=2.1626 (L2 delta 0.00543)
+06:35:49 | INFO    | mobilenet_v2_final_layer: mean=0.0472994 std=1.24328 entropy=2.1712 (L2 delta 11.32)
+06:35:50 | INFO    | mobilenet_v2_noise_large_5pct: mean=0.0473066 std=1.24332 entropy=2.1838 (L2 delta 21.04)
+06:35:50 | INFO    | mobilenet_v2_quantize_3dp: mean=0.0473017 std=1.24327 entropy=2.1663 (L2 delta 0.5426)
+06:35:51 | INFO    | mobilenet_v2_quantize_6dp: mean=0.047302 std=1.24327 entropy=2.1626 (L2 delta 0.0005442)
+06:35:51 | INFO    | mobilenet_v2 finished in 6.2s
+WeightShield dataset:  30%|#######5                 | 9/30 [06:08<11:39, 33.31s/model, mobilenet_v2]WeightShield dataset:  30%|#####7             | 9/30 [06:08<11:39, 33.31s/model, mobilenet_v3_large]06:35:51 | INFO    | ===== mobilenet_v3_large (torchvision, mobilenet, cnn) =====
+06:35:51 | INFO    | loading pretrained weights for mobilenet_v3_large ...
+06:35:51 | INFO    | mobilenet_v3_large: 5507478 weights analysed
+06:35:52 | INFO    | mobilenet_v3_large (clean): mean=0.0296613 std=1.37207 entropy=3.0871
+06:35:52 | INFO    | mobilenet_v3_large_noise_small: 565 elements modified (L2 delta 0.02419)
+06:35:52 | INFO    | mobilenet_v3_large_noise_medium: 5554 elements modified (L2 delta 0.7484)
+06:35:52 | INFO    | mobilenet_v3_large_noise_large: 55002 elements modified (L2 delta 11.74)
+06:35:52 | INFO    | mobilenet_v3_large_lsb: 550191 elements modified (L2 delta 0.006773)
+06:35:52 | INFO    | mobilenet_v3_large_final_layer: 1281000 elements modified (L2 delta 11.32)
+06:35:52 | INFO    | mobilenet_v3_large_noise_large_5pct: 275789 elements modified (L2 delta 26.25)
+06:35:52 | INFO    | mobilenet_v3_large_quantize_3dp: 5507393 elements modified (L2 delta 0.6766)
+06:35:53 | INFO    | mobilenet_v3_large_quantize_6dp: 5474107 elements modified (L2 delta 0.0006813)
+06:35:53 | INFO    | mobilenet_v3_large_noise_small: mean=0.0296613 std=1.37207 entropy=3.0871 (L2 delta 0.02419)
+06:35:54 | INFO    | mobilenet_v3_large_noise_medium: mean=0.0296611 std=1.37207 entropy=3.0871 (L2 delta 0.7484)
+06:35:55 | INFO    | mobilenet_v3_large_noise_large: mean=0.0296567 std=1.37208 entropy=3.0903 (L2 delta 11.74)
+06:35:55 | INFO    | mobilenet_v3_large_lsb: mean=0.0296613 std=1.37207 entropy=3.0870 (L2 delta 0.006773)
+06:35:56 | INFO    | mobilenet_v3_large_final_layer: mean=0.0296596 std=1.37208 entropy=3.0917 (L2 delta 11.32)
+06:35:57 | INFO    | mobilenet_v3_large_noise_large_5pct: mean=0.0296543 std=1.37212 entropy=3.1063 (L2 delta 26.25)
+06:35:57 | INFO    | mobilenet_v3_large_quantize_3dp: mean=0.0296614 std=1.37207 entropy=3.0857 (L2 delta 0.6766)
+06:35:58 | INFO    | mobilenet_v3_large_quantize_6dp: mean=0.0296613 std=1.37207 entropy=3.0871 (L2 delta 0.0006813)
+06:35:58 | INFO    | mobilenet_v3_large finished in 7.2s
+WeightShield dataset:  33%|######            | 10/30 [06:15<08:25, 25.29s/model, mobilenet_v3_large]WeightShield dataset:  33%|#######              | 10/30 [06:15<08:25, 25.29s/model, efficientnet_b0]06:35:58 | INFO    | ===== efficientnet_b0 (torchvision, efficientnet, cnn) =====
+06:35:58 | INFO    | loading pretrained weights for efficientnet_b0 ...
+06:35:58 | INFO    | efficientnet_b0: 5330613 weights analysed
+06:35:59 | INFO    | efficientnet_b0 (clean): mean=0.0681645 std=2.08517 entropy=1.8244
+06:35:59 | INFO    | efficientnet_b0_noise_small: 544 elements modified (L2 delta 0.02294)
+06:35:59 | INFO    | efficientnet_b0_noise_medium: 5378 elements modified (L2 delta 0.7302)
+06:35:59 | INFO    | efficientnet_b0_noise_large: 53231 elements modified (L2 delta 11.48)
+06:35:59 | INFO    | efficientnet_b0_lsb: 532553 elements modified (L2 delta 0.006669)
+06:35:59 | INFO    | efficientnet_b0_final_layer: 1281000 elements modified (L2 delta 11.32)
+06:36:00 | INFO    | efficientnet_b0_noise_large_5pct: 266902 elements modified (L2 delta 25.87)
+06:36:00 | INFO    | efficientnet_b0_quantize_3dp: 5330486 elements modified (L2 delta 0.6663)
+06:36:00 | INFO    | efficientnet_b0_quantize_6dp: 5289876 elements modified (L2 delta 0.0006721)
+06:36:01 | INFO    | efficientnet_b0_noise_small: mean=0.0681645 std=2.08517 entropy=1.8244 (L2 delta 0.02294)
+06:36:01 | INFO    | efficientnet_b0_noise_medium: mean=0.0681644 std=2.08517 entropy=1.8244 (L2 delta 0.7302)
+06:36:02 | INFO    | efficientnet_b0_noise_large: mean=0.0681677 std=2.08519 entropy=1.8274 (L2 delta 11.48)
+06:36:03 | INFO    | efficientnet_b0_lsb: mean=0.0681645 std=2.08517 entropy=1.8244 (L2 delta 0.006669)
+06:36:03 | INFO    | efficientnet_b0_final_layer: mean=0.0681628 std=2.08518 entropy=1.8277 (L2 delta 11.32)
+06:36:04 | INFO    | efficientnet_b0_noise_large_5pct: mean=0.0681689 std=2.0852 entropy=1.8397 (L2 delta 25.87)
+06:36:05 | INFO    | efficientnet_b0_quantize_3dp: mean=0.0681643 std=2.08517 entropy=1.8220 (L2 delta 0.6663)
+06:36:05 | INFO    | efficientnet_b0_quantize_6dp: mean=0.0681645 std=2.08517 entropy=1.8244 (L2 delta 0.0006721)
+06:36:05 | INFO    | efficientnet_b0 finished in 7.2s
+WeightShield dataset:  37%|#######7             | 11/30 [06:22<06:15, 19.77s/model, efficientnet_b0]WeightShield dataset:  37%|#######7             | 11/30 [06:22<06:15, 19.77s/model, efficientnet_b2]06:36:05 | INFO    | ===== efficientnet_b2 (torchvision, efficientnet, cnn) =====
+06:36:05 | INFO    | loading pretrained weights for efficientnet_b2 ...
+06:36:06 | INFO    | efficientnet_b2: 9177631 weights analysed
+06:36:07 | INFO    | efficientnet_b2 (clean): mean=0.0539174 std=1.79488 entropy=1.8468
+06:36:07 | INFO    | efficientnet_b2_noise_small: 939 elements modified (L2 delta 0.03137)
+06:36:07 | INFO    | efficientnet_b2_noise_medium: 9133 elements modified (L2 delta 0.9476)
+06:36:07 | INFO    | efficientnet_b2_noise_large: 91725 elements modified (L2 delta 15.16)
+06:36:07 | INFO    | efficientnet_b2_lsb: 917200 elements modified (L2 delta 0.00875)
+06:36:08 | INFO    | efficientnet_b2_final_layer: 1409000 elements modified (L2 delta 11.88)
+06:36:08 | INFO    | efficientnet_b2_noise_large_5pct: 458482 elements modified (L2 delta 33.87)
+06:36:08 | INFO    | efficientnet_b2_quantize_3dp: 9177477 elements modified (L2 delta 0.8745)
+06:36:08 | INFO    | efficientnet_b2_quantize_6dp: 9117345 elements modified (L2 delta 0.0008811)
+06:36:09 | INFO    | efficientnet_b2_noise_small: mean=0.0539174 std=1.79488 entropy=1.8468 (L2 delta 0.03137)
+06:36:10 | INFO    | efficientnet_b2_noise_medium: mean=0.0539176 std=1.79488 entropy=1.8468 (L2 delta 0.9476)
+06:36:11 | INFO    | efficientnet_b2_noise_large: mean=0.0539169 std=1.79488 entropy=1.8510 (L2 delta 15.16)
+06:36:12 | INFO    | efficientnet_b2_lsb: mean=0.0539174 std=1.79488 entropy=1.8468 (L2 delta 0.00875)
+06:36:13 | INFO    | efficientnet_b2_final_layer: mean=0.0539172 std=1.79488 entropy=1.8494 (L2 delta 11.88)
+06:36:14 | INFO    | efficientnet_b2_noise_large_5pct: mean=0.0539119 std=1.79492 entropy=1.8673 (L2 delta 33.87)
+06:36:15 | INFO    | efficientnet_b2_quantize_3dp: mean=0.0539174 std=1.79488 entropy=1.8458 (L2 delta 0.8745)
+06:36:16 | INFO    | efficientnet_b2_quantize_6dp: mean=0.0539174 std=1.79488 entropy=1.8468 (L2 delta 0.0008811)
+06:36:16 | INFO    | efficientnet_b2 finished in 10.6s
+WeightShield dataset:  40%|########4            | 12/30 [06:33<05:06, 17.01s/model, efficientnet_b2]WeightShield dataset:  40%|#######2          | 12/30 [06:33<05:06, 17.01s/model, shufflenet_v2_x1_0]06:36:16 | INFO    | ===== shufflenet_v2_x1_0 (torchvision, shufflenet, cnn) =====
+06:36:16 | INFO    | loading pretrained weights for shufflenet_v2_x1_0 ...
+06:36:16 | INFO    | shufflenet_v2_x1_0: 2294840 weights analysed
+06:36:17 | INFO    | shufflenet_v2_x1_0 (clean): mean=0.0429941 std=2.49558 entropy=5.0502
+06:36:17 | INFO    | shufflenet_v2_x1_0_noise_small: 226 elements modified (L2 delta 0.0151)
+06:36:17 | INFO    | shufflenet_v2_x1_0_noise_medium: 2285 elements modified (L2 delta 0.4786)
+06:36:17 | INFO    | shufflenet_v2_x1_0_noise_large: 22973 elements modified (L2 delta 7.568)
+06:36:17 | INFO    | shufflenet_v2_x1_0_lsb: 228424 elements modified (L2 delta 0.004356)
+06:36:17 | INFO    | shufflenet_v2_x1_0_final_layer: 1025000 elements modified (L2 delta 10.13)
+06:36:17 | INFO    | shufflenet_v2_x1_0_noise_large_5pct: 114461 elements modified (L2 delta 16.94)
+06:36:17 | INFO    | shufflenet_v2_x1_0_quantize_3dp: 2294550 elements modified (L2 delta 0.433)
+06:36:17 | INFO    | shufflenet_v2_x1_0_quantize_6dp: 2041609 elements modified (L2 delta 0.000457)
+06:36:18 | INFO    | shufflenet_v2_x1_0_noise_small: mean=0.0429941 std=2.49558 entropy=5.0502 (L2 delta 0.0151)
+06:36:18 | INFO    | shufflenet_v2_x1_0_noise_medium: mean=0.042994 std=2.49558 entropy=5.0502 (L2 delta 0.4786)
+06:36:19 | INFO    | shufflenet_v2_x1_0_noise_large: mean=0.0429952 std=2.49558 entropy=5.0517 (L2 delta 7.568)
+06:36:19 | INFO    | shufflenet_v2_x1_0_lsb: mean=0.0429941 std=2.49558 entropy=5.0502 (L2 delta 0.004356)
+06:36:19 | INFO    | shufflenet_v2_x1_0_final_layer: mean=0.0429928 std=2.49558 entropy=5.0509 (L2 delta 10.13)
+06:36:20 | INFO    | shufflenet_v2_x1_0_noise_large_5pct: mean=0.0429929 std=2.49561 entropy=5.0565 (L2 delta 16.94)
+06:36:20 | INFO    | shufflenet_v2_x1_0_quantize_3dp: mean=0.0429939 std=2.49558 entropy=5.0494 (L2 delta 0.433)
+06:36:20 | INFO    | shufflenet_v2_x1_0_quantize_6dp: mean=0.0429941 std=2.49558 entropy=5.0502 (L2 delta 0.000457)
+06:36:20 | INFO    | shufflenet_v2_x1_0 finished in 4.4s
+WeightShield dataset:  43%|#######8          | 13/30 [06:37<03:44, 13.23s/model, shufflenet_v2_x1_0]WeightShield dataset:  43%|###########7               | 13/30 [06:37<03:44, 13.23s/model, googlenet]06:36:20 | INFO    | ===== googlenet (torchvision, googlenet, cnn) =====
+06:36:20 | INFO    | loading pretrained weights for googlenet ...
+06:36:21 | INFO    | googlenet: 6639521 weights analysed
+06:36:21 | INFO    | googlenet (clean): mean=-0.00101212 std=0.0793005 entropy=4.7765
+06:36:22 | INFO    | googlenet_noise_small: 683 elements modified (L2 delta 0.0263)
+06:36:22 | INFO    | googlenet_noise_medium: 6652 elements modified (L2 delta 0.8209)
+06:36:22 | INFO    | googlenet_noise_large: 66408 elements modified (L2 delta 12.87)
+06:36:22 | INFO    | googlenet_lsb: 663505 elements modified (L2 delta 0.007434)
+06:36:22 | INFO    | googlenet_final_layer: 1025000 elements modified (L2 delta 10.13)
+06:36:22 | INFO    | googlenet_noise_large_5pct: 332058 elements modified (L2 delta 28.77)
+06:36:22 | INFO    | googlenet_quantize_3dp: 6632172 elements modified (L2 delta 0.7433)
+06:36:22 | INFO    | googlenet_quantize_6dp: 6613917 elements modified (L2 delta 0.0007435)
+06:36:23 | INFO    | googlenet_noise_small: mean=-0.00101212 std=0.0793005 entropy=4.7765 (L2 delta 0.0263)
+06:36:24 | INFO    | googlenet_noise_medium: mean=-0.00101215 std=0.0793012 entropy=4.7765 (L2 delta 0.8209)
+06:36:24 | INFO    | googlenet_noise_large: mean=-0.00101101 std=0.0794564 entropy=4.7868 (L2 delta 12.87)
+06:36:25 | INFO    | googlenet_lsb: mean=-0.00101212 std=0.0793005 entropy=4.7759 (L2 delta 0.007434)
+06:36:26 | INFO    | googlenet_final_layer: mean=-0.00101257 std=0.079399 entropy=4.7822 (L2 delta 10.13)
+06:36:27 | INFO    | googlenet_noise_large_5pct: mean=-0.00101097 std=0.0800857 entropy=4.8273 (L2 delta 28.77)
+06:36:27 | INFO    | googlenet_quantize_3dp: mean=-0.0010122 std=0.079301 entropy=4.7769 (L2 delta 0.7433)
+06:36:28 | INFO    | googlenet_quantize_6dp: mean=-0.00101212 std=0.0793005 entropy=4.7765 (L2 delta 0.0007435)
+06:36:28 | INFO    | googlenet finished in 7.6s
+WeightShield dataset:  47%|############6              | 14/30 [06:45<03:04, 11.54s/model, googlenet]WeightShield dataset:  47%|##########7            | 14/30 [06:45<03:04, 11.54s/model, convnext_tiny]06:36:28 | INFO    | ===== convnext_tiny (torchvision, convnext, cnn) =====
+06:36:28 | INFO    | loading pretrained weights for convnext_tiny ...
+06:36:29 | INFO    | convnext_tiny: 28589128 weights analysed
+06:36:31 | INFO    | convnext_tiny (clean): mean=-0.000396746 std=0.0600758 entropy=7.0766
+06:36:31 | INFO    | convnext_tiny_noise_small: 2820 elements modified (L2 delta 0.0538)
+06:36:32 | INFO    | convnext_tiny_noise_medium: 28451 elements modified (L2 delta 1.699)
+06:36:32 | INFO    | convnext_tiny_noise_large: 286363 elements modified (L2 delta 26.72)
+06:36:32 | INFO    | convnext_tiny_lsb: 2859207 elements modified (L2 delta 0.01544)
+06:36:32 | INFO    | convnext_tiny_final_layer: 769000 elements modified (L2 delta 8.77)
+06:36:33 | INFO    | convnext_tiny_noise_large_5pct: 1429337 elements modified (L2 delta 59.8)
+06:36:33 | INFO    | convnext_tiny_quantize_3dp: 28589029 elements modified (L2 delta 1.543)
+06:36:33 | INFO    | convnext_tiny_quantize_6dp: 28490983 elements modified (L2 delta 0.001544)
+06:36:35 | INFO    | convnext_tiny_noise_small: mean=-0.000396745 std=0.0600758 entropy=7.0766 (L2 delta 0.0538)
+06:36:38 | INFO    | convnext_tiny_noise_medium: mean=-0.000396747 std=0.0600765 entropy=7.0766 (L2 delta 1.699)
+06:36:40 | INFO    | convnext_tiny_noise_large: mean=-0.000396425 std=0.0602832 entropy=7.0744 (L2 delta 26.72)
+06:36:42 | INFO    | convnext_tiny_lsb: mean=-0.000396746 std=0.0600758 entropy=7.0766 (L2 delta 0.01544)
+06:36:44 | INFO    | convnext_tiny_final_layer: mean=-0.000396735 std=0.060098 entropy=7.0774 (L2 delta 8.77)
+06:36:46 | INFO    | convnext_tiny_noise_large_5pct: mean=-0.000397479 std=0.0611096 entropy=7.0647 (L2 delta 59.8)
+06:36:48 | INFO    | convnext_tiny_quantize_3dp: mean=-0.00039669 std=0.0600765 entropy=6.9979 (L2 delta 1.543)
+06:36:50 | INFO    | convnext_tiny_quantize_6dp: mean=-0.000396746 std=0.0600758 entropy=7.0766 (L2 delta 0.001544)
+06:36:50 | INFO    | convnext_tiny finished in 22.0s
+WeightShield dataset:  50%|###########5           | 15/30 [07:07<03:41, 14.75s/model, convnext_tiny]WeightShield dataset:  50%|##############              | 15/30 [07:07<03:41, 14.75s/model, vit_base]06:36:50 | INFO    | ===== vit_base (huggingface, vit, vision_transformer) =====
+06:36:51 | INFO    | HTTP Request: GET https://huggingface.co/api/models/google/vit-base-patch16-224/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 697.04it/s]
+06:36:52 | INFO    | vit_base: 86567656 weights analysed
+06:36:57 | INFO    | vit_base (clean): mean=0.000135097 std=0.0828571 entropy=6.9614
+06:36:58 | INFO    | vit_base_noise_small: 8628 elements modified (L2 delta 0.09302)
+06:36:59 | INFO    | vit_base_noise_medium: 86421 elements modified (L2 delta 2.942)
+06:37:00 | INFO    | vit_base_noise_large: 865766 elements modified (L2 delta 46.51)
+06:37:01 | INFO    | vit_base_lsb: 8660015 elements modified (L2 delta 0.02686)
+06:37:02 | INFO    | vit_base_final_layer: 2360064 elements modified (L2 delta 15.36)
+06:37:03 | INFO    | vit_base_noise_large_5pct: 4327490 elements modified (L2 delta 104)
+06:37:03 | INFO    | vit_base_quantize_3dp: 86567178 elements modified (L2 delta 2.686)
+06:37:04 | INFO    | vit_base_quantize_6dp: 86102910 elements modified (L2 delta 0.002686)
+06:37:12 | INFO    | vit_base_noise_small: mean=0.000135096 std=0.0828571 entropy=6.9614 (L2 delta 0.09302)
+06:37:18 | INFO    | vit_base_noise_medium: mean=0.000135087 std=0.0828578 entropy=6.9614 (L2 delta 2.942)
+06:37:23 | INFO    | vit_base_noise_large: mean=0.000133673 std=0.0830067 entropy=6.9629 (L2 delta 46.51)
+06:37:29 | INFO    | vit_base_lsb: mean=0.000135096 std=0.0828571 entropy=6.9614 (L2 delta 0.02686)
+06:37:34 | INFO    | vit_base_final_layer: mean=0.000134953 std=0.0828739 entropy=6.9614 (L2 delta 15.36)
+06:37:39 | INFO    | vit_base_noise_large_5pct: mean=0.000134548 std=0.0836077 entropy=6.9684 (L2 delta 104)
+06:37:45 | INFO    | vit_base_quantize_3dp: mean=0.000135079 std=0.0828576 entropy=6.9366 (L2 delta 2.686)
+06:37:51 | INFO    | vit_base_quantize_6dp: mean=0.000135097 std=0.0828571 entropy=6.9614 (L2 delta 0.002686)
+06:37:51 | INFO    | vit_base finished in 60.6s
+WeightShield dataset:  53%|##############9             | 16/30 [08:08<06:42, 28.74s/model, vit_base]WeightShield dataset:  53%|##############4            | 16/30 [08:08<06:42, 28.74s/model, deit_base]06:37:52 | INFO    | ===== deit_base (huggingface, deit, vision_transformer) =====
+06:37:52 | INFO    | HTTP Request: GET https://huggingface.co/api/models/facebook/deit-base-patch16-224/revision/main "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][AFetching 2 files: 100%|##########| 2/2 [00:00<00:00, 108.32it/s]
+06:37:52 | INFO    | deit_base ships pytorch_model.bin (no safetensors), using torch.load
+06:37:53 | INFO    | deit_base: 86567656 weights analysed
+06:37:58 | INFO    | deit_base (clean): mean=-0.000581451 std=0.0625255 entropy=6.6589
+06:37:59 | INFO    | deit_base_noise_small: 8627 elements modified (L2 delta 0.09332)
+06:38:00 | INFO    | deit_base_noise_medium: 86385 elements modified (L2 delta 2.938)
+06:38:01 | INFO    | deit_base_noise_large: 865641 elements modified (L2 delta 46.5)
+06:38:03 | INFO    | deit_base_lsb: 8660015 elements modified (L2 delta 0.02686)
+06:38:03 | INFO    | deit_base_final_layer: 769000 elements modified (L2 delta 8.77)
+06:38:04 | INFO    | deit_base_noise_large_5pct: 4327039 elements modified (L2 delta 104)
+06:38:05 | INFO    | deit_base_quantize_3dp: 86567377 elements modified (L2 delta 2.686)
+06:38:05 | INFO    | deit_base_quantize_6dp: 86281851 elements modified (L2 delta 0.002686)
+06:38:12 | INFO    | deit_base_noise_small: mean=-0.000581452 std=0.0625255 entropy=6.6589 (L2 delta 0.09332)
+06:38:17 | INFO    | deit_base_noise_medium: mean=-0.00058142 std=0.0625264 entropy=6.6588 (L2 delta 2.938)
+06:38:22 | INFO    | deit_base_noise_large: mean=-0.000581616 std=0.0627247 entropy=6.6611 (L2 delta 46.5)
+06:38:27 | INFO    | deit_base_lsb: mean=-0.000581451 std=0.0625255 entropy=6.6588 (L2 delta 0.02686)
+06:38:33 | INFO    | deit_base_final_layer: mean=-0.000581447 std=0.0625325 entropy=6.6591 (L2 delta 8.77)
+06:38:38 | INFO    | deit_base_noise_large_5pct: mean=-0.000582521 std=0.0635165 entropy=6.6744 (L2 delta 104)
+06:38:43 | INFO    | deit_base_quantize_3dp: mean=-0.0005815 std=0.0625262 entropy=6.6481 (L2 delta 2.686)
+06:38:48 | INFO    | deit_base_quantize_6dp: mean=-0.000581451 std=0.0625255 entropy=6.6588 (L2 delta 0.002686)
+06:38:48 | INFO    | deit_base finished in 56.3s
+WeightShield dataset:  57%|###############3           | 17/30 [09:05<08:02, 37.15s/model, deit_base]WeightShield dataset:  57%|###############3           | 17/30 [09:05<08:02, 37.15s/model, swin_tiny]06:38:48 | INFO    | ===== swin_tiny (huggingface, swin, vision_transformer) =====
+06:38:49 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/swin-tiny-patch4-window7-224/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 202.22it/s]
+06:38:49 | INFO    | swin_tiny: 28317166 weights analysed
+06:38:52 | INFO    | swin_tiny (clean): mean=0.0852456 std=2.92596 entropy=2.5194
+06:38:52 | INFO    | swin_tiny_noise_small: 2790 elements modified (L2 delta 0.05379)
+06:38:52 | INFO    | swin_tiny_noise_medium: 28187 elements modified (L2 delta 1.686)
+06:38:53 | INFO    | swin_tiny_noise_large: 283577 elements modified (L2 delta 26.62)
+06:38:53 | INFO    | swin_tiny_lsb: 2832097 elements modified (L2 delta 0.01536)
+06:38:53 | INFO    | swin_tiny_final_layer: 2360064 elements modified (L2 delta 15.36)
+06:38:54 | INFO    | swin_tiny_noise_large_5pct: 1415531 elements modified (L2 delta 59.48)
+06:38:54 | INFO    | swin_tiny_quantize_3dp: 28288260 elements modified (L2 delta 1.535)
+06:38:54 | INFO    | swin_tiny_quantize_6dp: 28190243 elements modified (L2 delta 0.001536)
+06:38:56 | INFO    | swin_tiny_noise_small: mean=0.0852456 std=2.92596 entropy=2.5194 (L2 delta 0.05379)
+06:38:59 | INFO    | swin_tiny_noise_medium: mean=0.0852456 std=2.92596 entropy=2.5195 (L2 delta 1.686)
+06:39:01 | INFO    | swin_tiny_noise_large: mean=0.0852438 std=2.92596 entropy=2.5262 (L2 delta 26.62)
+06:39:03 | INFO    | swin_tiny_lsb: mean=0.0852456 std=2.92596 entropy=2.5195 (L2 delta 0.01536)
+06:39:05 | INFO    | swin_tiny_final_layer: mean=0.0852451 std=2.92596 entropy=2.5219 (L2 delta 15.36)
+06:39:07 | INFO    | swin_tiny_noise_large_5pct: mean=0.0852482 std=2.92598 entropy=2.5526 (L2 delta 59.48)
+06:39:09 | INFO    | swin_tiny_quantize_3dp: mean=0.0852455 std=2.92596 entropy=2.5183 (L2 delta 1.535)
+06:39:11 | INFO    | swin_tiny_quantize_6dp: mean=0.0852456 std=2.92596 entropy=2.5194 (L2 delta 0.001536)
+06:39:11 | INFO    | swin_tiny finished in 23.1s
+WeightShield dataset:  60%|################2          | 18/30 [09:28<06:35, 32.97s/model, swin_tiny]WeightShield dataset:  60%|################2          | 18/30 [09:28<06:35, 32.97s/model, beit_base]06:39:11 | INFO    | ===== beit_base (huggingface, beit, vision_transformer) =====
+06:39:12 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/beit-base-patch16-224-pt22k-ft22k/revision/main "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][AFetching 2 files: 100%|##########| 2/2 [00:00<00:00, 761.70it/s]
+06:39:12 | INFO    | beit_base ships pytorch_model.bin (no safetensors), using torch.load
+06:39:13 | INFO    | beit_base: 103023421 weights analysed
+06:39:18 | INFO    | beit_base (clean): mean=-0.000221084 std=0.0916487 entropy=6.7365
+06:39:20 | INFO    | beit_base_noise_small: 10215 elements modified (L2 delta 0.1013)
+06:39:21 | INFO    | beit_base_noise_medium: 102518 elements modified (L2 delta 3.202)
+06:39:22 | INFO    | beit_base_noise_large: 1025065 elements modified (L2 delta 50.65)
+06:39:24 | INFO    | beit_base_lsb: 10259015 elements modified (L2 delta 0.02923)
+06:39:25 | INFO    | beit_base_final_layer: 16795729 elements modified (L2 delta 40.97)
+06:39:26 | INFO    | beit_base_noise_large_5pct: 5128815 elements modified (L2 delta 113.3)
+06:39:27 | INFO    | beit_base_quantize_3dp: 102557419 elements modified (L2 delta 2.919)
+06:39:28 | INFO    | beit_base_quantize_6dp: 102267215 elements modified (L2 delta 0.002923)
+06:39:36 | INFO    | beit_base_noise_small: mean=-0.000221084 std=0.0916487 entropy=6.7365 (L2 delta 0.1013)
+06:39:43 | INFO    | beit_base_noise_medium: mean=-0.000221093 std=0.0916492 entropy=6.7365 (L2 delta 3.202)
+06:39:49 | INFO    | beit_base_noise_large: mean=-0.000221188 std=0.0917846 entropy=6.7364 (L2 delta 50.65)
+06:39:57 | INFO    | beit_base_lsb: mean=-0.000221084 std=0.0916487 entropy=6.7365 (L2 delta 0.02923)
+06:40:05 | INFO    | beit_base_final_layer: mean=-0.000221276 std=0.0917381 entropy=6.7388 (L2 delta 40.97)
+06:40:12 | INFO    | beit_base_noise_large_5pct: mean=-0.000220985 std=0.0923313 entropy=6.7360 (L2 delta 113.3)
+06:40:20 | INFO    | beit_base_quantize_3dp: mean=-0.000221027 std=0.0916491 entropy=6.6638 (L2 delta 2.919)
+06:40:29 | INFO    | beit_base_quantize_6dp: mean=-0.000221084 std=0.0916487 entropy=6.7365 (L2 delta 0.002923)
+06:40:29 | INFO    | beit_base finished in 77.6s
+WeightShield dataset:  63%|#################          | 19/30 [10:47<08:33, 46.64s/model, beit_base]WeightShield dataset:  63%|###############8         | 19/30 [10:47<08:33, 46.64s/model, dinov2_base]06:40:30 | INFO    | ===== dinov2_base (huggingface, dinov2, vision_transformer) =====
+06:40:31 | INFO    | HTTP Request: GET https://huggingface.co/api/models/facebook/dinov2-base/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 45.57it/s]
+06:40:31 | INFO    | dinov2_base: 86580480 weights analysed
+06:40:38 | INFO    | dinov2_base (clean): mean=-0.000116137 std=0.072648 entropy=6.7224
+06:40:39 | INFO    | dinov2_base_noise_small: 8628 elements modified (L2 delta 0.09267)
+06:40:41 | INFO    | dinov2_base_noise_medium: 86435 elements modified (L2 delta 2.932)
+06:40:42 | INFO    | dinov2_base_noise_large: 865824 elements modified (L2 delta 46.54)
+06:40:44 | INFO    | dinov2_base_lsb: 8661314 elements modified (L2 delta 0.02686)
+06:40:44 | INFO    | dinov2_base_final_layer: 2360064 elements modified (L2 delta 15.36)
+06:40:46 | INFO    | dinov2_base_noise_large_5pct: 4327950 elements modified (L2 delta 104)
+06:40:47 | INFO    | dinov2_base_quantize_3dp: 86579601 elements modified (L2 delta 2.686)
+06:40:48 | INFO    | dinov2_base_quantize_6dp: 86483913 elements modified (L2 delta 0.002686)
+06:40:56 | INFO    | dinov2_base_noise_small: mean=-0.000116137 std=0.072648 entropy=6.7224 (L2 delta 0.09267)
+06:41:02 | INFO    | dinov2_base_noise_medium: mean=-0.000116126 std=0.0726486 entropy=6.7227 (L2 delta 2.932)
+06:41:08 | INFO    | dinov2_base_noise_large: mean=-0.000116426 std=0.0728201 entropy=6.3290 (L2 delta 46.54)
+06:41:13 | INFO    | dinov2_base_lsb: mean=-0.000116136 std=0.072648 entropy=6.7224 (L2 delta 0.02686)
+06:41:19 | INFO    | dinov2_base_final_layer: mean=-0.00011628 std=0.0726667 entropy=6.7307 (L2 delta 15.36)
+06:41:25 | INFO    | dinov2_base_noise_large_5pct: mean=-0.000116521 std=0.0735034 entropy=6.1171 (L2 delta 104)
+06:41:32 | INFO    | dinov2_base_quantize_3dp: mean=-0.000116193 std=0.0726486 entropy=5.9280 (L2 delta 2.686)
+06:41:38 | INFO    | dinov2_base_quantize_6dp: mean=-0.000116137 std=0.072648 entropy=6.7224 (L2 delta 0.002686)
+06:41:38 | INFO    | dinov2_base finished in 68.2s
+WeightShield dataset:  67%|################6        | 20/30 [11:56<08:52, 53.30s/model, dinov2_base]WeightShield dataset:  67%|##################         | 20/30 [11:56<08:52, 53.30s/model, bert_base]06:41:39 | INFO    | ===== bert_base (huggingface, bert, nlp_encoder) =====
+06:41:39 | INFO    | HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 41.38it/s]
+06:41:41 | INFO    | bert_base: 110106428 weights analysed
+06:41:47 | INFO    | bert_base (clean): mean=-0.00586723 std=0.043544 entropy=7.1694
+06:41:49 | INFO    | bert_base_noise_small: 10963 elements modified (L2 delta 0.1042)
+06:41:51 | INFO    | bert_base_noise_medium: 110110 elements modified (L2 delta 3.309)
+06:41:52 | INFO    | bert_base_noise_large: 1100906 elements modified (L2 delta 52.49)
+06:41:54 | INFO    | bert_base_lsb: 11012090 elements modified (L2 delta 0.03029)
+06:41:55 | INFO    | bert_base_final_layer: 1538 elements modified (L2 delta 0.3868)
+06:41:57 | INFO    | bert_base_noise_large_5pct: 5505089 elements modified (L2 delta 117.3)
+06:41:58 | INFO    | bert_base_quantize_3dp: 110106132 elements modified (L2 delta 3.029)
+06:41:59 | INFO    | bert_base_quantize_6dp: 109796585 elements modified (L2 delta 0.003029)
+06:42:11 | INFO    | bert_base_noise_small: mean=-0.00586723 std=0.043544 entropy=7.1694 (L2 delta 0.1042)
+06:42:20 | INFO    | bert_base_noise_medium: mean=-0.00586727 std=0.0435451 entropy=7.1694 (L2 delta 3.309)
+06:42:30 | INFO    | bert_base_noise_large: mean=-0.00586712 std=0.0438305 entropy=7.1526 (L2 delta 52.49)
+06:42:42 | INFO    | bert_base_lsb: mean=-0.00586723 std=0.043544 entropy=7.1694 (L2 delta 0.03029)
+06:42:53 | INFO    | bert_base_final_layer: mean=-0.00586723 std=0.043544 entropy=7.1694 (L2 delta 0.3868)
+06:43:03 | INFO    | bert_base_noise_large_5pct: mean=-0.00586659 std=0.0449543 entropy=7.1104 (L2 delta 117.3)
+06:43:12 | INFO    | bert_base_quantize_3dp: mean=-0.00586721 std=0.0435449 entropy=7.1069 (L2 delta 3.029)
+06:43:21 | INFO    | bert_base_quantize_6dp: mean=-0.00586723 std=0.043544 entropy=7.1694 (L2 delta 0.003029)
+06:43:21 | INFO    | bert_base finished in 101.9s
+WeightShield dataset:  70%|##################9        | 21/30 [13:39<10:14, 68.30s/model, bert_base]WeightShield dataset:  70%|##############7      | 21/30 [13:39<10:14, 68.30s/model, distilbert_base]06:43:22 | INFO    | ===== distilbert_base (huggingface, distilbert, nlp_encoder) =====
+06:43:23 | INFO    | HTTP Request: GET https://huggingface.co/api/models/distilbert/distilbert-base-uncased/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 26.39it/s]
+06:43:24 | INFO    | distilbert_base: 66985530 weights analysed
+06:43:32 | INFO    | distilbert_base (clean): mean=-0.0133447 std=0.0505011 entropy=7.0888
+06:43:34 | INFO    | distilbert_base_noise_small: 6660 elements modified (L2 delta 0.08242)
+06:43:36 | INFO    | distilbert_base_noise_medium: 67036 elements modified (L2 delta 2.594)
+06:43:38 | INFO    | distilbert_base_noise_large: 670100 elements modified (L2 delta 40.96)
+06:43:40 | INFO    | distilbert_base_lsb: 6699557 elements modified (L2 delta 0.02363)
+06:43:41 | INFO    | distilbert_base_final_layer: 590592 elements modified (L2 delta 7.68)
+06:43:42 | INFO    | distilbert_base_noise_large_5pct: 3347130 elements modified (L2 delta 91.43)
+06:43:43 | INFO    | distilbert_base_quantize_3dp: 66985307 elements modified (L2 delta 2.363)
+06:43:44 | INFO    | distilbert_base_quantize_6dp: 66758543 elements modified (L2 delta 0.002363)
+06:43:55 | INFO    | distilbert_base_noise_small: mean=-0.0133447 std=0.0505011 entropy=7.0888 (L2 delta 0.08242)
+06:44:02 | INFO    | distilbert_base_noise_medium: mean=-0.0133447 std=0.0505021 entropy=7.0887 (L2 delta 2.594)
+06:44:09 | INFO    | distilbert_base_noise_large: mean=-0.0133438 std=0.0507482 entropy=7.0831 (L2 delta 40.96)
+06:44:17 | INFO    | distilbert_base_lsb: mean=-0.0133447 std=0.0505011 entropy=7.0887 (L2 delta 0.02363)
+06:44:22 | INFO    | distilbert_base_final_layer: mean=-0.0133446 std=0.05051 entropy=7.0888 (L2 delta 7.68)
+06:44:28 | INFO    | distilbert_base_noise_large_5pct: mean=-0.0133447 std=0.0517212 entropy=7.0727 (L2 delta 91.43)
+06:44:34 | INFO    | distilbert_base_quantize_3dp: mean=-0.0133446 std=0.0505019 entropy=7.0030 (L2 delta 2.363)
+06:44:39 | INFO    | distilbert_base_quantize_6dp: mean=-0.0133447 std=0.0505011 entropy=7.0888 (L2 delta 0.002363)
+06:44:39 | INFO    | distilbert_base finished in 76.4s
+WeightShield dataset:  73%|###############4     | 22/30 [14:56<09:27, 70.96s/model, distilbert_base]WeightShield dataset:  73%|#################5      | 22/30 [14:56<09:27, 70.96s/model, roberta_base]06:44:39 | INFO    | ===== roberta_base (huggingface, roberta, nlp_encoder) =====
+06:44:41 | INFO    | HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-base/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 43.09it/s]
+06:44:42 | INFO    | roberta_base: 124697947 weights analysed
+06:44:50 | INFO    | roberta_base (clean): mean=-0.00449296 std=0.607791 entropy=6.6923
+06:44:52 | INFO    | roberta_base_noise_small: 12406 elements modified (L2 delta 0.11)
+06:44:54 | INFO    | roberta_base_noise_medium: 124736 elements modified (L2 delta 3.54)
+06:44:57 | INFO    | roberta_base_noise_large: 1247371 elements modified (L2 delta 55.8)
+06:45:02 | INFO    | roberta_base_lsb: 12473390 elements modified (L2 delta 0.0322)
+06:45:03 | INFO    | roberta_base_final_layer: 2360064 elements modified (L2 delta 15.36)
+06:45:06 | INFO    | roberta_base_noise_large_5pct: 6234378 elements modified (L2 delta 124.9)
+06:45:07 | INFO    | roberta_base_quantize_3dp: 124408799 elements modified (L2 delta 3.221)
+06:45:09 | INFO    | roberta_base_quantize_6dp: 124077638 elements modified (L2 delta 0.003219)
+06:45:28 | INFO    | roberta_base_noise_small: mean=-0.00449296 std=0.607791 entropy=6.6923 (L2 delta 0.11)
+06:45:39 | INFO    | roberta_base_noise_medium: mean=-0.00449295 std=0.607791 entropy=6.6923 (L2 delta 3.54)
+06:45:49 | INFO    | roberta_base_noise_large: mean=-0.00449326 std=0.607812 entropy=6.6959 (L2 delta 55.8)
+06:46:02 | INFO    | roberta_base_lsb: mean=-0.00449295 std=0.607791 entropy=6.6923 (L2 delta 0.0322)
+06:46:19 | INFO    | roberta_base_final_layer: mean=-0.00449305 std=0.607793 entropy=6.6928 (L2 delta 15.36)
+06:46:38 | INFO    | roberta_base_noise_large_5pct: mean=-0.00449169 std=0.607897 entropy=6.7079 (L2 delta 124.9)
+06:46:54 | INFO    | roberta_base_quantize_3dp: mean=-0.00449296 std=0.607791 entropy=6.6836 (L2 delta 3.221)
+06:47:12 | INFO    | roberta_base_quantize_6dp: mean=-0.00449296 std=0.607791 entropy=6.6923 (L2 delta 0.003219)
+06:47:12 | INFO    | roberta_base finished in 153.0s
+WeightShield dataset:  77%|##################4     | 23/30 [17:31<11:12, 96.10s/model, roberta_base]WeightShield dataset:  77%|################1    | 23/30 [17:31<11:12, 96.10s/model, deberta_v3_base]06:47:14 | INFO    | ===== deberta_v3_base (huggingface, deberta, nlp_encoder) =====
+06:47:15 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/revision/main "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][AFetching 2 files: 100%|##########| 2/2 [00:00<00:00, 16.43it/s]
+06:47:15 | INFO    | deberta_v3_base ships pytorch_model.bin (no safetensors), using torch.load
+06:47:18 | INFO    | deberta_v3_base: 185537893 weights analysed
+06:47:44 | INFO    | deberta_v3_base (clean): mean=-0.000686942 std=0.10061 entropy=7.1400
+06:47:49 | INFO    | deberta_v3_base_noise_small: 18503 elements modified (L2 delta 0.1353)
+06:47:54 | INFO    | deberta_v3_base_noise_medium: 185648 elements modified (L2 delta 4.307)
+06:48:00 | INFO    | deberta_v3_base_noise_large: 1856925 elements modified (L2 delta 68.16)
+06:48:05 | INFO    | deberta_v3_base_lsb: 18554210 elements modified (L2 delta 0.03931)
+06:48:06 | INFO    | deberta_v3_base_final_layer: 769 elements modified (L2 delta 0.2765)
+06:48:12 | INFO    | deberta_v3_base_noise_large_5pct: 9274967 elements modified (L2 delta 152.3)
+06:48:16 | INFO    | deberta_v3_base_quantize_3dp: 185317809 elements modified (L2 delta 3.931)
+06:48:20 | INFO    | deberta_v3_base_quantize_6dp: 184620470 elements modified (L2 delta 0.003931)
+06:49:01 | INFO    | deberta_v3_base_noise_small: mean=-0.000686941 std=0.10061 entropy=7.1400 (L2 delta 0.1353)
+06:49:22 | INFO    | deberta_v3_base_noise_medium: mean=-0.000686958 std=0.100611 entropy=7.1400 (L2 delta 4.307)
+06:49:46 | INFO    | deberta_v3_base_noise_large: mean=-0.000686911 std=0.100735 entropy=7.1407 (L2 delta 68.16)
+06:50:11 | INFO    | deberta_v3_base_lsb: mean=-0.000686942 std=0.10061 entropy=7.1400 (L2 delta 0.03931)
+06:50:34 | INFO    | deberta_v3_base_final_layer: mean=-0.00068694 std=0.10061 entropy=7.1400 (L2 delta 0.2765)
+06:50:53 | INFO    | deberta_v3_base_noise_large_5pct: mean=-0.000687146 std=0.10123 entropy=7.1429 (L2 delta 152.3)
+06:51:15 | INFO    | deberta_v3_base_quantize_3dp: mean=-0.00068694 std=0.10061 entropy=7.1248 (L2 delta 3.931)
+06:51:35 | INFO    | deberta_v3_base_quantize_6dp: mean=-0.000686942 std=0.10061 entropy=7.1400 (L2 delta 0.003931)
+06:51:35 | INFO    | deberta_v3_base finished in 261.2s
+WeightShield dataset:  80%|################    | 24/30 [21:54<14:36, 146.09s/model, deberta_v3_base]WeightShield dataset:  80%|####################     | 24/30 [21:54<14:36, 146.09s/model, mpnet_base]06:51:37 | INFO    | ===== mpnet_base (huggingface, mpnet, nlp_encoder) =====
+06:51:37 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/mpnet-base/revision/main "HTTP/1.1 200 OK"
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s][AFetching 3 files: 100%|##########| 3/3 [00:00<00:00, 27.56it/s]
+06:51:39 | INFO    | mpnet_base: 132993790 weights analysed
+06:51:51 | INFO    | mpnet_base (clean): mean=-0.00562873 std=0.0724783 entropy=6.9959
+06:51:53 | INFO    | mpnet_base_noise_small: 13273 elements modified (L2 delta 0.1151)
+06:51:55 | INFO    | mpnet_base_noise_medium: 133189 elements modified (L2 delta 3.656)
+06:51:57 | INFO    | mpnet_base_noise_large: 1330568 elements modified (L2 delta 57.69)
+06:52:00 | INFO    | mpnet_base_lsb: 13301103 elements modified (L2 delta 0.03328)
+06:52:01 | INFO    | mpnet_base_final_layer: 384 elements modified (L2 delta 0.1924)
+06:52:04 | INFO    | mpnet_base_noise_large_5pct: 6648663 elements modified (L2 delta 128.9)
+06:52:06 | INFO    | mpnet_base_quantize_3dp: 132936283 elements modified (L2 delta 3.329)
+06:52:09 | INFO    | mpnet_base_quantize_6dp: 132643258 elements modified (L2 delta 0.003329)
+06:52:24 | INFO    | mpnet_base_noise_small: mean=-0.00562873 std=0.0724783 entropy=6.9959 (L2 delta 0.1151)
+06:52:38 | INFO    | mpnet_base_noise_medium: mean=-0.00562876 std=0.072479 entropy=6.9959 (L2 delta 3.656)
+06:52:52 | INFO    | mpnet_base_noise_large: mean=-0.00562873 std=0.0726507 entropy=6.9968 (L2 delta 57.69)
+06:53:06 | INFO    | mpnet_base_lsb: mean=-0.00562873 std=0.0724783 entropy=6.9959 (L2 delta 0.03328)
+06:53:18 | INFO    | mpnet_base_final_layer: mean=-0.00562874 std=0.0724784 entropy=6.9959 (L2 delta 0.1924)
+06:53:27 | INFO    | mpnet_base_noise_large_5pct: mean=-0.005628 std=0.073335 entropy=7.0023 (L2 delta 128.9)
+06:53:37 | INFO    | mpnet_base_quantize_3dp: mean=-0.00562877 std=0.0724785 entropy=6.9710 (L2 delta 3.329)
+06:53:46 | INFO    | mpnet_base_quantize_6dp: mean=-0.00562873 std=0.0724783 entropy=6.9959 (L2 delta 0.003329)
+06:53:46 | INFO    | mpnet_base finished in 129.3s
+WeightShield dataset:  83%|####################8    | 25/30 [24:04<11:46, 141.34s/model, mpnet_base]WeightShield dataset:  83%|#################5   | 25/30 [24:04<11:46, 141.34s/model, tinyllama_1_1b]06:53:47 | INFO    | ===== tinyllama_1_1b (huggingface, llama, llm) =====
+06:53:47 | INFO    | HTTP Request: GET https://huggingface.co/api/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/revision/main "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][AFetching 2 files: 100%|##########| 2/2 [00:00<00:00, 30.56it/s]
+06:54:00 | INFO    | tinyllama_1_1b: 1100048384 weights analysed
+06:57:15 | INFO    | tinyllama_1_1b (clean): mean=-9.3205e-07 std=0.0201626 entropy=6.9458
+06:58:07 | INFO    | tinyllama_1_1b_noise_small: 109962 elements modified (L2 delta 0.3321)
+07:11:06 | INFO    | provenance: 30 models (15 checkpoint files cached, V2 recipe: resnet50, resnet101, mobilenet_v2, mobilenet_v3_large) -> D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\model_provenance.csv
+07:11:06 | INFO    | resumed checkpoint: 225 rows from 25 model(s)
+07:11:06 | INFO    | still to process: 5 model(s)
+07:11:06 | INFO    | processing 30 model(s)
+  cnn                   15 models  ~   0.5B params  ~  1.82 GB
+  vision_transformer     5 models  ~   0.4B params  ~  1.44 GB
+  nlp_encoder            5 models  ~   0.6B params  ~  2.39 GB
+  llm                    5 models  ~  11.6B params  ~ 23.40 GB
+  TOTAL                 30 models  ~  13.0B params  ~ 29.05 GB
+WeightShield dataset:   0%|                                               | 0/30 [00:00<?, ?model/s]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet18 [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet34 [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet50 [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, resnet101 [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, vgg16 [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, vgg19 [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, densenet121 [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, densenet169 [cached]]WeightShield dataset:   0%|                        | 0/30 [00:00<?, ?model/s, mobilenet_v2 [cached]]WeightShield dataset:   0%|                  | 0/30 [00:00<?, ?model/s, mobilenet_v3_large [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, efficientnet_b0 [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, efficientnet_b2 [cached]]WeightShield dataset:   0%|                  | 0/30 [00:00<?, ?model/s, shufflenet_v2_x1_0 [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, googlenet [cached]]WeightShield dataset:   0%|                       | 0/30 [00:00<?, ?model/s, convnext_tiny [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, vit_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, deit_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, swin_tiny [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, beit_base [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, dinov2_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, bert_base [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, distilbert_base [cached]]WeightShield dataset:   0%|                        | 0/30 [00:00<?, ?model/s, roberta_base [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, deberta_v3_base [cached]]WeightShield dataset:   0%|                          | 0/30 [00:00<?, ?model/s, mpnet_base [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, tinyllama_1_1b]07:11:06 | INFO    | ===== tinyllama_1_1b (huggingface, llama, llm) =====
+07:11:08 | INFO    | HTTP Request: GET https://huggingface.co/api/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/revision/main "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][AFetching 2 files: 100%|##########| 2/2 [00:00<00:00, 226.35it/s]
+07:11:13 | INFO    | tinyllama_1_1b: 5393858 weights analysed (5,393,858 of 1,100,048,384 weights (0.49%))
+07:11:14 | INFO    | tinyllama_1_1b (clean): mean=-1.93033e-05 std=0.0203489 entropy=6.9100
+07:11:15 | INFO    | tinyllama_1_1b_noise_small: 547 elements modified (L2 delta 0.02205)
+07:11:15 | INFO    | tinyllama_1_1b_noise_medium: 5440 elements modified (L2 delta 0.7405)
+07:11:15 | INFO    | tinyllama_1_1b_noise_large: 53854 elements modified (L2 delta 11.58)
+07:11:15 | INFO    | tinyllama_1_1b_lsb: 538886 elements modified (L2 delta 0.006696)
+07:11:15 | INFO    | tinyllama_1_1b_final_layer: 4096 elements modified (L2 delta 0.6405)
+07:11:15 | INFO    | tinyllama_1_1b_noise_large_5pct: 269855 elements modified (L2 delta 26)
+07:11:15 | INFO    | tinyllama_1_1b_quantize_3dp: 5393798 elements modified (L2 delta 0.6705)
+07:11:15 | INFO    | tinyllama_1_1b_quantize_6dp: 5365923 elements modified (L2 delta 0.0006702)
+07:11:16 | INFO    | tinyllama_1_1b_noise_small: mean=-1.93084e-05 std=0.0203489 entropy=6.9100 (L2 delta 0.02205)
+07:11:17 | INFO    | tinyllama_1_1b_noise_medium: mean=-1.92666e-05 std=0.020351 entropy=6.9102 (L2 delta 0.7405)
+07:11:18 | INFO    | tinyllama_1_1b_noise_large: mean=-2.11407e-05 std=0.0209514 entropy=6.7696 (L2 delta 11.58)
+07:11:19 | INFO    | tinyllama_1_1b_lsb: mean=-1.93027e-05 std=0.0203488 entropy=6.9098 (L2 delta 0.006696)
+07:11:20 | INFO    | tinyllama_1_1b_final_layer: mean=-1.93344e-05 std=0.0203508 entropy=6.9102 (L2 delta 0.6405)
+07:11:20 | INFO    | tinyllama_1_1b_noise_large_5pct: mean=-1.70423e-05 std=0.0232218 entropy=6.5680 (L2 delta 26)
+07:11:21 | INFO    | tinyllama_1_1b_quantize_3dp: mean=-1.92969e-05 std=0.0203473 entropy=6.3061 (L2 delta 0.6705)
+07:11:22 | INFO    | tinyllama_1_1b_quantize_6dp: mean=-1.93034e-05 std=0.0203489 entropy=6.9098 (L2 delta 0.0006702)
+07:11:22 | INFO    | tinyllama_1_1b finished in 15.5s
+WeightShield dataset:  87%|###################   | 26/30 [00:15<00:02,  1.64model/s, tinyllama_1_1b]WeightShield dataset:  87%|##########################8    | 26/30 [00:15<00:02,  1.64model/s, phi_2]07:11:22 | INFO    | ===== phi_2 (huggingface, phi, llm) =====
+07:11:23 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/phi-2/revision/main "HTTP/1.1 200 OK"
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][A
+Fetching 4 files:  25%|##5       | 1/4 [00:00<00:00,  9.72it/s][AFetching 4 files: 100%|##########| 4/4 [00:00<00:00, 35.45it/s]
+07:11:38 | INFO    | phi_2: 6079271 weights analysed (6,079,271 of 2,779,683,840 weights (0.22%))
+07:11:40 | INFO    | phi_2 (clean): mean=7.50304e-05 std=0.0316955 entropy=7.0995
+07:11:40 | INFO    | phi_2_noise_small: 620 elements modified (L2 delta 0.02452)
+07:11:40 | INFO    | phi_2_noise_medium: 6125 elements modified (L2 delta 0.7795)
+07:11:40 | INFO    | phi_2_noise_large: 60869 elements modified (L2 delta 12.3)
+07:11:40 | INFO    | phi_2_lsb: 607641 elements modified (L2 delta 0.007116)
+07:11:40 | INFO    | phi_2_final_layer: 12805 elements modified (L2 delta 1.142)
+07:11:41 | INFO    | phi_2_noise_large_5pct: 303948 elements modified (L2 delta 27.6)
+07:11:41 | INFO    | phi_2_quantize_3dp: 6078081 elements modified (L2 delta 0.7117)
+07:11:41 | INFO    | phi_2_quantize_6dp: 6071735 elements modified (L2 delta 0.0007115)
+07:11:42 | INFO    | phi_2_noise_small: mean=7.50238e-05 std=0.0316955 entropy=7.0995 (L2 delta 0.02452)
+07:11:43 | INFO    | phi_2_noise_medium: mean=7.51903e-05 std=0.0316968 entropy=7.0998 (L2 delta 0.7795)
+07:11:44 | INFO    | phi_2_noise_large: mean=7.52543e-05 std=0.032089 entropy=7.0484 (L2 delta 12.3)
+07:11:45 | INFO    | phi_2_lsb: mean=7.50306e-05 std=0.0316955 entropy=7.0996 (L2 delta 0.007116)
+07:11:45 | INFO    | phi_2_final_layer: mean=7.4961e-05 std=0.0316988 entropy=7.0997 (L2 delta 1.142)
+07:11:46 | INFO    | phi_2_noise_large_5pct: mean=6.40609e-05 std=0.0336155 entropy=6.9309 (L2 delta 27.6)
+07:11:47 | INFO    | phi_2_quantize_3dp: mean=7.48932e-05 std=0.0316965 entropy=6.9346 (L2 delta 0.7117)
+07:11:48 | INFO    | phi_2_quantize_6dp: mean=7.50303e-05 std=0.0316955 entropy=7.0995 (L2 delta 0.0007115)
+07:11:48 | INFO    | phi_2 finished in 25.7s
+WeightShield dataset:  90%|###########################9   | 27/30 [00:42<00:05,  1.96s/model, phi_2]WeightShield dataset:  90%|#######################4  | 27/30 [00:42<00:05,  1.96s/model, phi_3_mini]07:11:49 | INFO    | ===== phi_3_mini (huggingface, phi, llm) =====
+07:11:49 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/revision/main "HTTP/1.1 200 OK"
+07:11:50 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/tree/f39ac1d28e925b323eae81227eaba4464caced4e?recursive=true&expand=false "HTTP/1.1 200 OK"
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][A07:11:50 | INFO    | HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/f39ac1d28e925b323eae81227eaba4464caced4e/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:11:50 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:11:51 | INFO    | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json?%2Fmicrosoft%2FPhi-3-mini-4k-instruct%2Fresolve%2Ff39ac1d28e925b323eae81227eaba4464caced4e%2Fconfig.json=&etag=%22b9b031fadda61a035b2e8ceb4362cbf604002b21%22 "HTTP/1.1 200 OK"
+07:11:51 | INFO    | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json?%2Fmicrosoft%2FPhi-3-mini-4k-instruct%2Fresolve%2Ff39ac1d28e925b323eae81227eaba4464caced4e%2Fconfig.json=&etag=%22b9b031fadda61a035b2e8ceb4362cbf604002b21%22 "HTTP/1.1 200 OK"
+
+Fetching 4 files:  25%|##5       | 1/4 [00:00<00:01,  1.78it/s][A07:11:51 | INFO    | HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/f39ac1d28e925b323eae81227eaba4464caced4e/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+07:11:51 | INFO    | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/model.safetensors.index.json?%2Fmicrosoft%2FPhi-3-mini-4k-instruct%2Fresolve%2Ff39ac1d28e925b323eae81227eaba4464caced4e%2Fmodel.safetensors.index.json=&etag=%223aa7bba5cb52d7ea1e71bf8540f70e35e3cf24f7%22 "HTTP/1.1 200 OK"
+07:11:51 | INFO    | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/model.safetensors.index.json?%2Fmicrosoft%2FPhi-3-mini-4k-instruct%2Fresolve%2Ff39ac1d28e925b323eae81227eaba4464caced4e%2Fmodel.safetensors.index.json=&etag=%223aa7bba5cb52d7ea1e71bf8540f70e35e3cf24f7%22 "HTTP/1.1 200 OK"
+
+Fetching 4 files:  50%|#####     | 2/4 [00:00<00:00,  2.47it/s][A07:11:52 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/xet-read-token/f39ac1d28e925b323eae81227eaba4464caced4e "HTTP/1.1 200 OK"
+Fetching 4 files:  50%|#####     | 2/4 [07:05<07:05, 212.63s/it]
+07:18:55 | ERROR   | failed to process phi_3_mini: could not download 'microsoft/Phi-3-mini-4k-instruct' from the Hugging Face hub: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/43fb8761888de86a41c4d0ba831f0c7e7993e20bb976967c33c730408843d0db?user_id=public&repo_id=66268dc9cd54f5fffb4e2e24&X-Xet-Session-Id=01a0ad07-0082-7ab3-8a01-09ce98826a1a&Expires=1789612913&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hvcmJzL2RlZmF1bHQvNDNmYjg3NjE4ODhkZTg2YTQxYzRkMGJhODMxZjBjN2U3OTkzZTIwYmI5NzY5NjdjMzNjNzMwNDA4ODQzZDBkYlxcP3VzZXJfaWQ9cHVibGljJnJlcG9faWQ9NjYyNjhkYzljZDU0ZjVmZmZiNGUyZTI0JlgtWGV0LVNlc3Npb24tSWQ9MDFhMGFkMDctMDA4Mi03YWIzLThhMDEtMDljZTk4ODI2YTFhIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3ODk2MTI5MTN9LCJCeXRlUmFuZ2UiOnsiRXhwZWN0ZWRIZWFkZXIiOiJieXRlcz0wLTI1OTE1MjM1LDI2MDYyMzYzLTU3OTk4ODkzIn19fV19&Signature=MEUCIQCraPJi29PZLIyIZyx2PxpBLttCmZ%7EYvVEnaR9XwFEacAIgVRIOewh3lhrustapIBtmzmNWUBk5l%7ErtjayX6zVp0Cs_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256)
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 269, in download_hf_snapshot
+    local = snapshot_download(
+        repo_id=spec.source_id,
+        allow_patterns=HF_ALLOW_PATTERNS,
+        token=token,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 529, in snapshot_download
+    hf_thread_map(
+    ~~~~~~~~~~~~~^
+        _inner_hf_hub_download,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 509, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        repo_id,
+        ^^^^^^^^
+    ...<14 lines>...
+        dry_run=dry_run,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1035, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1257, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        incomplete_path=Path(blob_path + ".incomplete"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1980, in _download_to_tmp_and_move
+    xet_get(
+    ~~~~~~~^
+        incomplete_path=tmp_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 578, in xet_get
+    with session.new_file_download_group(
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        endpoint=connection_info.endpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        progress_callback=progress.update_progress,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as group:
+    ^
+RuntimeError: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/43fb8761888de86a41c4d0ba831f0c7e7993e20bb976967c33c730408843d0db?user_id=public&repo_id=66268dc9cd54f5fffb4e2e24&X-Xet-Session-Id=01a0ad07-0082-7ab3-8a01-09ce98826a1a&Expires=1789612913&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hvcmJzL2RlZmF1bHQvNDNmYjg3NjE4ODhkZTg2YTQxYzRkMGJhODMxZjBjN2U3OTkzZTIwYmI5NzY5NjdjMzNjNzMwNDA4ODQzZDBkYlxcP3VzZXJfaWQ9cHVibGljJnJlcG9faWQ9NjYyNjhkYzljZDU0ZjVmZmZiNGUyZTI0JlgtWGV0LVNlc3Npb24tSWQ9MDFhMGFkMDctMDA4Mi03YWIzLThhMDEtMDljZTk4ODI2YTFhIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3ODk2MTI5MTN9LCJCeXRlUmFuZ2UiOnsiRXhwZWN0ZWRIZWFkZXIiOiJieXRlcz0wLTI1OTE1MjM1LDI2MDYyMzYzLTU3OTk4ODkzIn19fV19&Signature=MEUCIQCraPJi29PZLIyIZyx2PxpBLttCmZ%7EYvVEnaR9XwFEacAIgVRIOewh3lhrustapIBtmzmNWUBk5l%7ErtjayX6zVp0Cs_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\dataset_builder.py", line 284, in _process_model
+    loaded = load_weights(
+        spec,
+    ...<2 lines>...
+        progress=self.show_progress,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 483, in load_weights
+    directory, revision = download_hf_snapshot(spec, progress=progress)
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 281, in download_hf_snapshot
+    raise RuntimeError(
+        f"could not download '{spec.source_id}' from the Hugging Face hub: {exc}{hint}"
+    ) from exc
+RuntimeError: could not download 'microsoft/Phi-3-mini-4k-instruct' from the Hugging Face hub: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/43fb8761888de86a41c4d0ba831f0c7e7993e20bb976967c33c730408843d0db?user_id=public&repo_id=66268dc9cd54f5fffb4e2e24&X-Xet-Session-Id=01a0ad07-0082-7ab3-8a01-09ce98826a1a&Expires=1789612913&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hvcmJzL2RlZmF1bHQvNDNmYjg3NjE4ODhkZTg2YTQxYzRkMGJhODMxZjBjN2U3OTkzZTIwYmI5NzY5NjdjMzNjNzMwNDA4ODQzZDBkYlxcP3VzZXJfaWQ9cHVibGljJnJlcG9faWQ9NjYyNjhkYzljZDU0ZjVmZmZiNGUyZTI0JlgtWGV0LVNlc3Npb24tSWQ9MDFhMGFkMDctMDA4Mi03YWIzLThhMDEtMDljZTk4ODI2YTFhIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3ODk2MTI5MTN9LCJCeXRlUmFuZ2UiOnsiRXhwZWN0ZWRIZWFkZXIiOiJieXRlcz0wLTI1OTE1MjM1LDI2MDYyMzYzLTU3OTk4ODkzIn19fV19&Signature=MEUCIQCraPJi29PZLIyIZyx2PxpBLttCmZ%7EYvVEnaR9XwFEacAIgVRIOewh3lhrustapIBtmzmNWUBk5l%7ErtjayX6zVp0Cs_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256)
+WeightShield dataset:  93%|########################2 | 28/30 [07:49<01:02, 31.40s/model, phi_3_mini]WeightShield dataset:  93%|##########################1 | 28/30 [07:49<01:02, 31.40s/model, gemma_2b]07:18:56 | INFO    | ===== gemma_2b (huggingface, gemma, llm) =====
+07:19:07 | ERROR   | failed to process gemma_2b: could not download 'google/gemma-2b' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 274, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 3664, in repo_info
+    return method(
+        repo_id,
+    ...<4 lines>...
+        files_metadata=files_metadata,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 3343, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 1053, in get
+    return self.request(
+           ~~~~~~~~~~~~^
+        "GET",
+        ^^^^^^
+    ...<7 lines>...
+        extensions=extensions,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 269, in download_hf_snapshot
+    local = snapshot_download(
+        repo_id=spec.source_id,
+        allow_patterns=HF_ALLOW_PATTERNS,
+        token=token,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 378, in snapshot_download
+    raise LocalEntryNotFoundError(
+    ...<4 lines>...
+    ) from api_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\dataset_builder.py", line 284, in _process_model
+    loaded = load_weights(
+        spec,
+    ...<2 lines>...
+        progress=self.show_progress,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 483, in load_weights
+    directory, revision = download_hf_snapshot(spec, progress=progress)
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 281, in download_hf_snapshot
+    raise RuntimeError(
+        f"could not download '{spec.source_id}' from the Hugging Face hub: {exc}{hint}"
+    ) from exc
+RuntimeError: could not download 'google/gemma-2b' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+WeightShield dataset:  97%|########################### | 29/30 [08:01<00:29, 29.62s/model, gemma_2b]WeightShield dataset:  97%|#######################2| 29/30 [08:01<00:29, 29.62s/model, qwen2_5_1_5b]07:19:08 | INFO    | ===== qwen2_5_1_5b (huggingface, qwen, llm) =====
+07:19:19 | ERROR   | failed to process qwen2_5_1_5b: could not download 'Qwen/Qwen2.5-1.5B' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 274, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 3664, in repo_info
+    return method(
+        repo_id,
+    ...<4 lines>...
+        files_metadata=files_metadata,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 3343, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 1053, in get
+    return self.request(
+           ~~~~~~~~~~~~^
+        "GET",
+        ^^^^^^
+    ...<7 lines>...
+        extensions=extensions,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 269, in download_hf_snapshot
+    local = snapshot_download(
+        repo_id=spec.source_id,
+        allow_patterns=HF_ALLOW_PATTERNS,
+        token=token,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 378, in snapshot_download
+    raise LocalEntryNotFoundError(
+    ...<4 lines>...
+    ) from api_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\dataset_builder.py", line 284, in _process_model
+    loaded = load_weights(
+        spec,
+    ...<2 lines>...
+        progress=self.show_progress,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 483, in load_weights
+    directory, revision = download_hf_snapshot(spec, progress=progress)
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 281, in download_hf_snapshot
+    raise RuntimeError(
+        f"could not download '{spec.source_id}' from the Hugging Face hub: {exc}{hint}"
+    ) from exc
+RuntimeError: could not download 'Qwen/Qwen2.5-1.5B' from the Hugging Face hub: Got: ConnectError: [Errno 11001] getaddrinfo failed
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+WeightShield dataset: 100%|########################| 30/30 [08:12<00:00, 27.53s/model, qwen2_5_1_5b]WeightShield dataset: 100%|########################| 30/30 [08:12<00:00, 16.41s/model, qwen2_5_1_5b]
+07:19:19 | INFO    | dataset written to D:\CODING\Hackathons\WeightShield\dataset_generator\dataset.csv
+07:19:19 | INFO    | precision histograms written to D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\precision_histograms.csv
+07:19:19 | INFO    | summary written to D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\summary.json
+07:19:21 | INFO    | provenance: 30 models (17 checkpoint files cached, V2 recipe: resnet50, resnet101, mobilenet_v2, mobilenet_v3_large) -> D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\model_provenance.csv
+
+==============================================================================
+WeightShield dataset summary
+==============================================================================
+Total clean samples     : 27
+Total tampered samples  : 216
+Total samples           : 243
+Dataset shape           : (243, 29)
+Columns                 : model_name, mean, std, min, max, entropy, skewness, kurtosis, median, iqr, range, l1_norm, l2_norm, sparsity, lsb_entropy, zero_ratio, one_ratio, chi_square, pattern_score, unique_values_ratio, precision_histogram, precision_low_ratio, min_decimal_places_median, decimal_pattern_score, num_layers, max_layer_entropy, mean_layer_entropy, suspicious_layer_count, label
+Distinct models         : 243
+Feature groups          : base=7 + weight=6 + stego=5 + quantization=5 + layer=4 = 27
+Models per category     : cnn=15, nlp_encoder=5, vision_transformer=5, llm=2
+Subsampled (--max-elements): tinyllama_1_1b, phi_2
+Models failed           : 3 (phi_3_mini, gemma_2b, qwen2_5_1_5b)
+Weights provenance      : D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\model_provenance.csv (see MODEL_PROVENANCE.md)
+Precision histograms    : D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\precision_histograms.csv
+
+First 10 rows:
+               model_name      mean      std       min       max  entropy  skewness     kurtosis    median      iqr     range       l1_norm    l2_norm  sparsity  lsb_entropy  zero_ratio  one_ratio    chi_square  pattern_score  unique_values_ratio  precision_histogram  precision_low_ratio  min_decimal_places_median  decimal_pattern_score  num_layers  max_layer_entropy  mean_layer_entropy  suspicious_layer_count  label
+                 resnet18 -0.001120 0.031657 -2.916777 13.717909 5.902991 33.190868  8318.172069 -0.001777 0.023126 16.634686 195835.428847 108.348628  0.000000     1.000000    0.499946   0.500054      0.068716       0.000337             0.993917             1.571345             0.001440                        9.0               0.000002       102.0           7.353630            5.030682                     0.0      0
+     resnet18_noise_small -0.001120 0.031657 -2.916777 13.717909 5.902991 33.190853  8318.167018 -0.001777 0.023126 16.634686 195835.432601 108.348645  0.000000     1.000000    0.499952   0.500048      0.054187       0.000332             0.993920             1.571342             0.001440                        9.0               0.000002       102.0           7.353631            5.030683                     0.0      1
+    resnet18_noise_medium -0.001120 0.031659 -2.916777 13.717909 5.903199 33.185707  8316.456446 -0.001777 0.023131 16.634686 195861.390290 108.354237  0.000000     1.000000    0.500117   0.499883      0.318991       0.000335             0.993915             1.571293             0.001441                        9.0               0.000002       102.0           7.353646            5.030991                     0.0      1
+     resnet18_noise_large -0.001118 0.032050 -2.916777 13.717909 5.914157 31.985277  7917.840758 -0.001777 0.023316 16.634686 199056.359871 109.691236  0.000000     0.999994    0.501450   0.498550     49.213836       0.000282             0.993933             1.574128             0.001454                        9.0               0.000002       102.0           7.347219            5.047542                     0.0      1
+             resnet18_lsb -0.001120 0.031657 -2.916780 13.717910 5.902957 33.190875  8318.175003 -0.001780 0.023120 16.634690 195835.421385 108.348628  0.000667     0.999991    0.501754   0.498246     71.976294       0.000332             0.037555             1.062494             0.899952                        5.0               8.998979       102.0           7.353629            5.031092                     2.0      1
+     resnet18_final_layer -0.001119 0.031726 -2.916777 13.717909 5.897425 32.977152  8246.708554 -0.001771 0.023132 16.634686 196167.971870 108.582575  0.000000     0.999936    0.504694   0.495306    515.460989       0.001675             0.993900             1.572577             0.001442                        9.0               0.000003       102.0           7.370357            5.017389                     1.0      1
+resnet18_noise_large_5pct -0.001115 0.033570 -2.916777 13.717909 5.972211 27.851854  6587.835998 -0.001772 0.024117 16.634686 211950.157738 114.885911  0.000000     0.999843    0.507377   0.492623   1273.412589       0.000270             0.994154             1.584874             0.001553                        9.0               0.000002       102.0           7.334167            5.086151                     0.0      1
+    resnet18_quantize_3dp -0.001120 0.031659 -2.917000 13.718000 5.816195 33.186563  8316.869600 -0.002000 0.023000 16.635000 195813.874754 108.352983  0.024080     0.959521    0.617886   0.382114 325169.783067       0.013097             0.000987             0.396532             1.000000                        3.0               9.000000       102.0           7.267502            4.971216                    21.0      1
+    resnet18_quantize_6dp -0.001120 0.031657 -2.916777 13.717909 5.902992 33.190867  8318.172032 -0.001777 0.023126 16.634686 195835.430718 108.348629  0.000467     1.000000    0.500241   0.499759      1.362382       0.000869             0.128213             0.523042             1.000000                        6.0               8.852540       102.0           7.353631            5.030623                     1.0      1
+                 resnet34 -0.000706 0.030419 -4.053382 19.864456 5.859229 14.894186 14049.319098 -0.001246 0.018136 23.917839 280290.449626 142.115075  0.000000     1.000000    0.500032   0.499968      0.044412       0.000075             0.993728             1.576690             0.001124                        9.0               0.000011       182.0           7.472354            4.720558                     0.0      0
+==============================================================================
+
+07:19:21 | INFO    | done (243 rows)
+07:25:14 | INFO    | provenance: 30 models (15 checkpoint files cached, V2 recipe: resnet50, resnet101, mobilenet_v2, mobilenet_v3_large) -> D:\CODING\Hackathons\WeightShield\dataset_generator\artifacts\model_provenance.csv
+07:25:14 | INFO    | resumed checkpoint: 243 rows from 27 model(s)
+07:25:14 | INFO    | still to process: 3 model(s)
+07:25:14 | INFO    | processing 30 model(s)
+  cnn                   15 models  ~   0.5B params  ~  1.82 GB
+  vision_transformer     5 models  ~   0.4B params  ~  1.44 GB
+  nlp_encoder            5 models  ~   0.6B params  ~  2.39 GB
+  llm                    5 models  ~  11.6B params  ~ 23.40 GB
+  TOTAL                 30 models  ~  13.0B params  ~ 29.05 GB
+WeightShield dataset:   0%|                                               | 0/30 [00:00<?, ?model/s]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet18 [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet34 [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, resnet50 [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, resnet101 [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, vgg16 [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, vgg19 [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, densenet121 [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, densenet169 [cached]]WeightShield dataset:   0%|                        | 0/30 [00:00<?, ?model/s, mobilenet_v2 [cached]]WeightShield dataset:   0%|                  | 0/30 [00:00<?, ?model/s, mobilenet_v3_large [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, efficientnet_b0 [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, efficientnet_b2 [cached]]WeightShield dataset:   0%|                  | 0/30 [00:00<?, ?model/s, shufflenet_v2_x1_0 [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, googlenet [cached]]WeightShield dataset:   0%|                       | 0/30 [00:00<?, ?model/s, convnext_tiny [cached]]WeightShield dataset:   0%|                            | 0/30 [00:00<?, ?model/s, vit_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, deit_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, swin_tiny [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, beit_base [cached]]WeightShield dataset:   0%|                         | 0/30 [00:00<?, ?model/s, dinov2_base [cached]]WeightShield dataset:   0%|                           | 0/30 [00:00<?, ?model/s, bert_base [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, distilbert_base [cached]]WeightShield dataset:   0%|                        | 0/30 [00:00<?, ?model/s, roberta_base [cached]]WeightShield dataset:   0%|                     | 0/30 [00:00<?, ?model/s, deberta_v3_base [cached]]WeightShield dataset:   0%|                          | 0/30 [00:00<?, ?model/s, mpnet_base [cached]]WeightShield dataset:   0%|                      | 0/30 [00:00<?, ?model/s, tinyllama_1_1b [cached]]WeightShield dataset:   0%|                               | 0/30 [00:00<?, ?model/s, phi_2 [cached]]WeightShield dataset:   0%|                                   | 0/30 [00:00<?, ?model/s, phi_3_mini]07:25:14 | INFO    | ===== phi_3_mini (huggingface, phi, llm) =====
+07:25:15 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/revision/main "HTTP/1.1 200 OK"
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][A07:25:15 | INFO    | HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/xet-read-token/f39ac1d28e925b323eae81227eaba4464caced4e "HTTP/1.1 200 OK"
+
+Fetching 4 files:  75%|#######5  | 3/4 [09:15<03:05, 185.04s/it][A
+Fetching 4 files: 100%|##########| 4/4 [10:22<00:00, 147.09s/it][AFetching 4 files: 100%|##########| 4/4 [10:22<00:00, 155.63s/it]
+07:35:57 | INFO    | phi_3_mini: 6566213 weights analysed (6,566,213 of 3,821,079,552 weights (0.17%))
+07:35:59 | INFO    | phi_3_mini (clean): mean=3.66792e-05 std=0.0391881 entropy=7.2824
+07:35:59 | INFO    | phi_3_mini_noise_small: 675 elements modified (L2 delta 0.02556)
+07:35:59 | INFO    | phi_3_mini_noise_medium: 6582 elements modified (L2 delta 0.8157)
+07:35:59 | INFO    | phi_3_mini_noise_large: 65652 elements modified (L2 delta 12.8)
+07:35:59 | INFO    | phi_3_mini_lsb: 656118 elements modified (L2 delta 0.007394)
+07:35:59 | INFO    | phi_3_mini_final_layer: 46080 elements modified (L2 delta 2.137)
+07:36:00 | INFO    | phi_3_mini_noise_large_5pct: 328399 elements modified (L2 delta 28.7)
+07:36:00 | INFO    | phi_3_mini_quantize_3dp: 6565389 elements modified (L2 delta 0.7396)
+07:36:00 | INFO    | phi_3_mini_quantize_6dp: 6495429 elements modified (L2 delta 0.0007398)
+07:36:01 | INFO    | phi_3_mini_noise_small: mean=3.66787e-05 std=0.0391881 entropy=7.2824 (L2 delta 0.02556)
+07:36:02 | INFO    | phi_3_mini_noise_medium: mean=3.65345e-05 std=0.0391893 entropy=7.2824 (L2 delta 0.8157)
+07:36:03 | INFO    | phi_3_mini_noise_large: mean=3.75066e-05 std=0.0395045 entropy=7.2594 (L2 delta 12.8)
+07:36:04 | INFO    | phi_3_mini_lsb: mean=3.66799e-05 std=0.0391881 entropy=7.2823 (L2 delta 0.007394)
+07:36:05 | INFO    | phi_3_mini_final_layer: mean=3.6506e-05 std=0.0391977 entropy=7.2827 (L2 delta 2.137)
+07:36:06 | INFO    | phi_3_mini_noise_large_5pct: mean=3.30087e-05 std=0.040761 entropy=7.1810 (L2 delta 28.7)
+07:36:07 | INFO    | phi_3_mini_quantize_3dp: mean=3.66252e-05 std=0.0391814 entropy=7.2704 (L2 delta 0.7396)
+07:36:08 | INFO    | phi_3_mini_quantize_6dp: mean=3.66791e-05 std=0.0391881 entropy=7.2824 (L2 delta 0.0007398)
+07:36:08 | INFO    | phi_3_mini finished in 654.5s
+WeightShield dataset:  93%|########################2 | 28/30 [10:55<00:46, 23.42s/model, phi_3_mini]WeightShield dataset:  93%|##########################1 | 28/30 [10:55<00:46, 23.42s/model, gemma_2b]07:36:10 | INFO    | ===== gemma_2b (huggingface, gemma, llm) =====
+07:36:10 | INFO    | HTTP Request: GET https://huggingface.co/api/models/google/gemma-2b/revision/main "HTTP/1.1 200 OK"
+07:36:10 | INFO    | HTTP Request: GET https://huggingface.co/api/models/google/gemma-2b/tree/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a?recursive=true&expand=false "HTTP/1.1 200 OK"
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][A07:36:11 | INFO    | HTTP Request: HEAD https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json "HTTP/1.1 401 Unauthorized"
+07:36:11 | INFO    | HTTP Request: HEAD https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/model.safetensors.index.json "HTTP/1.1 401 Unauthorized"
+07:36:11 | INFO    | HTTP Request: HEAD https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/model-00001-of-00002.safetensors "HTTP/1.1 401 Unauthorized"
+07:36:11 | INFO    | HTTP Request: HEAD https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/model-00002-of-00002.safetensors "HTTP/1.1 401 Unauthorized"
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+07:36:11 | ERROR   | failed to process gemma_2b: could not download 'google/gemma-2b' from the Hugging Face hub: 401 Client Error. (Request ID: Root=1-6aab4b11-2387425b5f46b4176b67e6ac;e049ae2b-9fa1-4a0b-b01c-6558d0d7abcf)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json.
+Access to model google/gemma-2b is restricted. You must have access to it and be authenticated to access it. Please log in.
+This repository is gated: accept its licence on huggingface.co and export HF_TOKEN=<your token> before running.
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 269, in download_hf_snapshot
+    local = snapshot_download(
+        repo_id=spec.source_id,
+        allow_patterns=HF_ALLOW_PATTERNS,
+        token=token,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 529, in snapshot_download
+    hf_thread_map(
+    ~~~~~~~~~~~~~^
+        _inner_hf_hub_download,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\bmj31\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 509, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        repo_id,
+        ^^^^^^^^
+    ...<14 lines>...
+        dry_run=dry_run,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1035, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1182, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\.venv\Lib\site-packages\huggingface_hub\file_download.py", line 1919, in _raise_on_head_call_error
+    raise head_call_error
+huggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6aab4b11-2387425b5f46b4176b67e6ac;e049ae2b-9fa1-4a0b-b01c-6558d0d7abcf)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json.
+Access to model google/gemma-2b is restricted. You must have access to it and be authenticated to access it. Please log in.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\dataset_builder.py", line 284, in _process_model
+    loaded = load_weights(
+        spec,
+    ...<2 lines>...
+        progress=self.show_progress,
+    )
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 483, in load_weights
+    directory, revision = download_hf_snapshot(spec, progress=progress)
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODING\Hackathons\WeightShield\dataset_generator\models\sources.py", line 281, in download_hf_snapshot
+    raise RuntimeError(
+        f"could not download '{spec.source_id}' from the Hugging Face hub: {exc}{hint}"
+    ) from exc
+RuntimeError: could not download 'google/gemma-2b' from the Hugging Face hub: 401 Client Error. (Request ID: Root=1-6aab4b11-2387425b5f46b4176b67e6ac;e049ae2b-9fa1-4a0b-b01c-6558d0d7abcf)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2b/resolve/9cf48e52b224239de00d483ec8eb84fb8d0f3a3a/config.json.
+Access to model google/gemma-2b is restricted. You must have access to it and be authenticated to access it. Please log in.
+This repository is gated: accept its licence on huggingface.co and export HF_TOKEN=<your token> before running.
+WeightShield dataset:  97%|########################### | 29/30 [10:57<00:22, 22.35s/model, gemma_2b]WeightShield dataset:  97%|#######################2| 29/30 [10:57<00:22, 22.35s/model, qwen2_5_1_5b]07:36:11 | INFO    | ===== qwen2_5_1_5b (huggingface, qwen, llm) =====
+07:36:11 | INFO    | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B/revision/main "HTTP/1.1 200 OK"
+07:36:12 | INFO    | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323?recursive=true&expand=false "HTTP/1.1 200 OK"
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][A07:36:12 | INFO    | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B/resolve/8faed761d45a263340a0528343f099c05c9a4323/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:36:12 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:36:12 | INFO    | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B/xet-read-token/8faed761d45a263340a0528343f099c05c9a4323 "HTTP/1.1 200 OK"
+07:36:12 | INFO    | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/config.json?%2FQwen%2FQwen2.5-1.5B%2Fresolve%2F8faed761d45a263340a0528343f099c05c9a4323%2Fconfig.json=&etag=%22169d606d5cf502a5628a52381586679a6d0caaab%22 "HTTP/1.1 200 OK"
+07:36:12 | INFO    | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B/8faed761d45a263340a0528343f099c05c9a4323/config.json?%2FQwen%2FQwen2.5-1.5B%2Fresolve%2F8faed761d45a263340a0528343f099c05c9a4323%2Fconfig.json=&etag=%22169d606d5cf502a5628a52381586679a6d0caaab%22 "HTTP/1.1 200 OK"
+
+Fetching 2 files:  50%|#####     | 1/2 [00:00<00:00,  2.35it/s][A

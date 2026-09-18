@@ -1,0 +1,68 @@
+{
+  "version": "weightshield-detector-1.0",
+  "trained_at": "2026-09-17 23:43:34",
+  "dataset": "D:\\CODING\\Hackathons\\WeightShield\\dataset_generator\\dataset.csv",
+  "algorithm": "extra_trees[signed_log]",
+  "transform": "signed_log",
+  "threshold": 0.7633333333333334,
+  "feature_columns": [
+    "mean",
+    "std",
+    "min",
+    "max",
+    "entropy",
+    "skewness",
+    "kurtosis",
+    "median",
+    "iqr",
+    "range",
+    "l1_norm",
+    "l2_norm",
+    "sparsity",
+    "lsb_entropy",
+    "zero_ratio",
+    "one_ratio",
+    "chi_square",
+    "pattern_score",
+    "unique_values_ratio",
+    "precision_histogram",
+    "precision_low_ratio",
+    "min_decimal_places_median",
+    "decimal_pattern_score",
+    "num_layers",
+    "max_layer_entropy",
+    "mean_layer_entropy",
+    "suspicious_layer_count"
+  ],
+  "n_features": 27,
+  "cv": {
+    "candidate": "extra_trees[signed_log]",
+    "transform": "signed_log",
+    "mean": {
+      "accuracy": 0.9088888888888889,
+      "precision": 0.907161601501224,
+      "recall": 1.0,
+      "f1": 0.951286684971018,
+      "roc_auc": 0.9059027777777777,
+      "clean_specificity": 0.18,
+      "macro_f1": 0.6208814377236043
+    },
+    "std": {
+      "accuracy": 0.011851851851851869,
+      "precision": 0.010926002165008619,
+      "recall": 0.0,
+      "f1": 0.006019299339626403,
+      "roc_auc": 0.039877222837536856,
+      "clean_specificity": 0.10666666666666666,
+      "macro_f1": 0.08422408327108902
+    },
+    "oof_roc_auc": 0.8971193415637859,
+    "production_threshold": 0.7633333333333334
+  },
+  "files": {
+    "model": "weightshield_detector.pkl",
+    "metadata": "model_metadata.json",
+    "predict": "predict.py"
+  },
+  "usage": "import joblib; bundle = joblib.load(<pkl>); x = [[<27 feature values>]]; x_t = np.sign(x) * np.log1p(np.abs(x)) if bundle['transform'] == 'signed_log' else x; p = bundle['model'].predict_proba(x_t)[0, 1]; label = int(p >= bundle['threshold'])"
+}

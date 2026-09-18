@@ -51,16 +51,23 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
+import numpy as np
 import pandas as pd
 import torch
 from tqdm import tqdm
 
 try:  # running as a script (``python dataset_builder.py``) or inside Colab
-    from attacks.attacks import ATTACKS
+    from attacks.attacks import ATTACKS, RANDOMIZED_FAMILIES
     from feature_extraction import (
+        BASE_FEATURE_COLUMNS,
         DEFAULT_CHUNK_SIZE,
         DEFAULT_N_BINS,
         FEATURE_COLUMNS,
+        LAYER_FEATURE_COLUMNS,
+        PRECISION_HISTOGRAM_KEY,
+        QUANTIZATION_FEATURE_COLUMNS,
+        STEGO_FEATURE_COLUMNS,
+        WEIGHT_FEATURE_COLUMNS,
         extract_features,
     )
     from models.model_zoo import (
@@ -74,13 +81,19 @@ try:  # running as a script (``python dataset_builder.py``) or inside Colab
     )
     from models.specs import CATEGORIES, ModelSpec, PROVIDERS, TIERS
     from models.sources import load_weights
-    from tampering import DEFAULT_SEED, tamper_model
+    from tampering import DEFAULT_SEED, randomized_tampered_variants, tamper_model
 except ImportError:  # pragma: no cover - package style import (python -m ...)
-    from .attacks.attacks import ATTACKS
+    from .attacks.attacks import ATTACKS, RANDOMIZED_FAMILIES
     from .feature_extraction import (
+        BASE_FEATURE_COLUMNS,
         DEFAULT_CHUNK_SIZE,
         DEFAULT_N_BINS,
         FEATURE_COLUMNS,
+        LAYER_FEATURE_COLUMNS,
+        PRECISION_HISTOGRAM_KEY,
+        QUANTIZATION_FEATURE_COLUMNS,
+        STEGO_FEATURE_COLUMNS,
+        WEIGHT_FEATURE_COLUMNS,
         extract_features,
     )
     from .models.model_zoo import (
@@ -94,7 +107,7 @@ except ImportError:  # pragma: no cover - package style import (python -m ...)
     )
     from .models.sources import load_weights
     from .models.specs import CATEGORIES, ModelSpec, PROVIDERS, TIERS
-    from .tampering import DEFAULT_SEED, tamper_model
+    from .tampering import DEFAULT_SEED, randomized_tampered_variants, tamper_model
 
 LOGGER = logging.getLogger("weightshield.dataset")
 
@@ -109,13 +122,38 @@ CHECKPOINT_COLUMNS = ("base_model", *DATASET_COLUMNS, "attack")
 CLEAN_LABEL = 0
 TAMPERED_LABEL = 1
 
+#: Dataset generation presets.
+#:
+#: * ``v3``     - randomized attack variants (default): per clean model, 3x
+#:   noise, 2x LSB, 2x quantization, 2x final-layer, 2x random-layer and 2x
+#:   mixed attacks, every one with freshly sampled parameters -> 14 rows/model.
+#:   Parameters are re-drawn per variant (attack leakage prevention).
+#: * ``legacy`` - the fixed attacks A-H of the previous dataset versions
+#:   (9 rows/model, deterministic parameters).
+DEFAULT_PRESET = "v3"
+PRESETS = ("v3", "legacy")
+
+#: v3 attack plan: how many randomized variants per family per clean model.
+VARIANT_PLAN: Dict[str, int] = {
+    "noise": 3,
+    "lsb": 2,
+    "quantize": 2,
+    "final_layer": 2,
+    "random_layer": 2,
+    "mixed": 2,
+}
+
 #: Weights analysed per model when a multi-billion-parameter checkpoint is loaded
 #: without an explicit ``--max-elements`` (350M weights ~ 1.4 GB of float32, which
 #: safely covers a 3.8B-parameter LLM on a laptop or a free Colab runtime).
 DEFAULT_LARGE_MODEL_ELEMENTS = 350_000_000
 
 #: Registry size (in millions of parameters) from which the automatic cap applies.
-LARGE_MODEL_THRESHOLD_M = 1200.0
+#: Peak memory is roughly *three* copies of the weights (the loaded state dict, the
+#: tampered clone and the flattened feature vector), i.e. ~12 bytes per parameter:
+#: a 1.1B-parameter model therefore needs ~13 GB and gets killed on an 8 GB laptop
+#: or a free Colab runtime, so the cap starts just below a billion parameters.
+LARGE_MODEL_THRESHOLD_M = 900.0
 
 
 # ---------------------------------------------------------------------------
@@ -141,6 +179,8 @@ class DatasetBuilder:
         providers: Optional[Sequence[str]] = None,
         tiers: Optional[Sequence[str]] = None,
         max_size_mb: Optional[int] = None,
+        preset: str = DEFAULT_PRESET,
+        variant_plan: Optional[Dict[str, int]] = None,
     ) -> None:
         self.specs: List[ModelSpec] = resolve_specs(
             model_names,
@@ -161,9 +201,23 @@ class DatasetBuilder:
         self.resume = bool(resume)
         self.show_progress = bool(show_progress)
         self.hash_checkpoints = bool(hash_checkpoints)
+        if preset not in PRESETS:
+            raise ValueError(f"unknown preset '{preset}' (use one of {', '.join(PRESETS)})")
+        self.preset = preset
+        self.variant_plan: Dict[str, int] = (
+            dict(variant_plan) if variant_plan is not None else dict(VARIANT_PLAN)
+        )
+        unknown = set(self.variant_plan) - set(RANDOMIZED_FAMILIES)
+        if unknown:
+            raise ValueError(
+                f"unknown attack families in the variant plan: {sorted(unknown)} "
+                f"(known: {', '.join(RANDOMIZED_FAMILIES)})"
+            )
 
         self.rows: List[Dict[str, object]] = []
         self.metadata: List[Dict[str, object]] = []
+        #: full decimal-place histogram of every row (see feature_extraction)
+        self.precision_histograms: List[Dict[str, object]] = []
         self.failures: List[Dict[str, str]] = []
         self.completed: set[str] = set()
         #: accurate provenance per model, filled while the weights are loaded
@@ -187,6 +241,11 @@ class DatasetBuilder:
         return self.artifacts_dir / "failures.json"
 
     @property
+    def precision_histograms_path(self) -> Path:
+        """Full per-row decimal-place histogram (the scalar column is its entropy)."""
+        return self.artifacts_dir / "precision_histograms.csv"
+
+    @property
     def provenance_path(self) -> Path:
         """Machine readable record of the pretrained checkpoints that were used."""
         return self.artifacts_dir / "model_provenance.csv"
@@ -195,6 +254,11 @@ class DatasetBuilder:
     def provenance_markdown_path(self) -> Path:
         """Human readable provenance table, kept next to the code."""
         return HERE / "MODEL_PROVENANCE.md"
+
+    @property
+    def dataset_summary_path(self) -> Path:
+        """Compact run summary next to ``dataset.csv`` (v3 spec)."""
+        return self.output_path.parent / "dataset_summary.json"
 
     # -- main flow ---------------------------------------------------------
     def run(self) -> pd.DataFrame:
@@ -275,7 +339,7 @@ class DatasetBuilder:
             context = self._context(spec, loaded)
 
             # ---- 2. clean row ------------------------------------------
-            clean_features = self._features(state_dict)
+            clean_features = self._features(state_dict, spec.name)
             self.rows.append(
                 self._row(spec.name, clean_features, CLEAN_LABEL, spec.name, "clean")
             )
@@ -293,16 +357,28 @@ class DatasetBuilder:
             )
 
             # ---- 3. tampered variants ----------------------------------
-            variants = tamper_model(
-                state_dict,
-                spec.name,
-                attacks=ATTACKS,
-                seed=self.seed,
-                chunk_size=self.chunk_size,
-                final_layer_keys=loaded.final_layer_keys,
-            )
+            if self.preset == "v3":
+                # randomized attack variants with freshly sampled parameters
+                # (leakage prevention: no fixed parameter -> attack mapping)
+                variants = randomized_tampered_variants(
+                    state_dict,
+                    spec.name,
+                    counts=self.variant_plan,
+                    seed=self.seed,
+                    chunk_size=self.chunk_size,
+                    final_layer_keys=loaded.final_layer_keys,
+                )
+            else:  # legacy: the fixed attacks A-H
+                variants = tamper_model(
+                    state_dict,
+                    spec.name,
+                    attacks=ATTACKS,
+                    seed=self.seed,
+                    chunk_size=self.chunk_size,
+                    final_layer_keys=loaded.final_layer_keys,
+                )
             for variant in variants:
-                features = self._features(variant.state_dict)
+                features = self._features(variant.state_dict, variant.name)
                 self.rows.append(
                     self._row(
                         variant.name,
@@ -359,13 +435,30 @@ class DatasetBuilder:
             "final_layer": ";".join(loaded.final_layer_keys),
         }
 
-    def _features(self, state_dict) -> Dict[str, float]:
-        """Feature vector of a state dict (see :mod:`feature_extraction`)."""
-        return extract_features(
+    def _features(self, state_dict, name: Optional[str] = None) -> Dict[str, float]:
+        """Feature vector of a state dict (see :mod:`feature_extraction`).
+
+        The full decimal-place histogram (:data:`PRECISION_HISTOGRAM_KEY`) is
+        not a dataset column: it is pulled out here and stored per row, then
+        written to ``artifacts/precision_histograms.csv``.
+        """
+        features = extract_features(
             state_dict,
             n_bins=self.n_bins,
             chunk_size=self.chunk_size,
         )
+        bins = features.pop(PRECISION_HISTOGRAM_KEY, None)
+        if bins is not None and name is not None:
+            record: Dict[str, object] = {"model_name": name}
+            record.update(
+                {
+                    f"places_{index}": float(value)
+                    for index, value in enumerate(bins[:-1])
+                }
+            )
+            record["places_13plus"] = float(bins[-1])
+            self.precision_histograms.append(record)
+        return features
 
     @staticmethod
     def _row(
@@ -476,6 +569,8 @@ class DatasetBuilder:
         write_csv(checkpoint, self.checkpoint_path)
         if self.metadata:
             write_csv(pd.DataFrame(self.metadata), self.metadata_path)
+        if self.precision_histograms:
+            write_csv(pd.DataFrame(self.precision_histograms), self.precision_histograms_path)
         LOGGER.debug("checkpoint written (%d rows)", len(checkpoint))
 
     def _load_checkpoint(self) -> None:
@@ -495,6 +590,10 @@ class DatasetBuilder:
         self.completed = set(checkpoint["base_model"].astype(str))
         if self.metadata_path.exists():
             self.metadata = pd.read_csv(self.metadata_path).to_dict("records")
+        if self.precision_histograms_path.exists():
+            self.precision_histograms = pd.read_csv(
+                self.precision_histograms_path
+            ).to_dict("records")
         LOGGER.info(
             "resumed checkpoint: %d rows from %d model(s)",
             len(self.rows),
@@ -504,12 +603,51 @@ class DatasetBuilder:
         LOGGER.info("still to process: %d model(s)", len(missing))
 
     def _build_frame(self) -> pd.DataFrame:
-        """Assemble and validate the final dataset frame."""
+        """Assemble, sanitize and validate the final dataset frame.
+
+        Sanitization (v3): duplicated ``model_name`` rows, NaN values and
+        non-finite (infinite) feature values are dropped before the frame is
+        written; the removals are logged. A sanity check ensures no *clean*
+        row was removed - a clean row whose features are NaN/Inf signals a
+        broken checkpoint rather than a marginal sample.
+        """
         if not self.rows:
             raise RuntimeError(
                 "no rows were generated - every model failed. See the log output above."
             )
         frame = pd.DataFrame(self.rows)
+        before = len(frame)
+        # 1. exact duplicate rows (same model_name)
+        frame = frame.drop_duplicates(subset="model_name", keep="first")
+        duplicates_removed = before - len(frame)
+        # 2. NaN / infinite feature values
+        numeric = frame[list(FEATURE_COLUMNS)].apply(pd.to_numeric, errors="coerce")
+        finite_mask = np.isfinite(numeric.to_numpy(dtype=float)).all(axis=1)
+        bad_names = frame.loc[~finite_mask, "model_name"].astype(str).tolist()
+        clean_bad = frame.loc[~finite_mask & (frame["label"] == CLEAN_LABEL), "model_name"]
+        if not clean_bad.empty:
+            raise RuntimeError(
+                "clean row(s) with NaN/Inf features: "
+                f"{clean_bad.astype(str).tolist()[:5]} - the checkpoint itself is broken"
+            )
+        frame = frame.loc[finite_mask].reset_index(drop=True)
+        removed = duplicates_removed + len(bad_names)
+        if removed:
+            LOGGER.warning(
+                "sanitization removed %d row(s): %d duplicate(s), NaN/Inf in %s",
+                removed,
+                duplicates_removed,
+                bad_names[:10],
+            )
+            if bad_names and self.metadata:
+                self.metadata = [
+                    m for m in self.metadata if m.get("model_name") not in set(bad_names)
+                ]
+                self.precision_histograms = [
+                    h
+                    for h in self.precision_histograms
+                    if h.get("model_name") not in set(bad_names)
+                ]
         frame = frame[list(DATASET_COLUMNS)]
         validate_dataset(frame)
         return frame
@@ -522,16 +660,30 @@ class DatasetBuilder:
 
         if self.metadata:
             write_csv(pd.DataFrame(self.metadata), self.metadata_path)
+        if self.precision_histograms:
+            write_csv(pd.DataFrame(self.precision_histograms), self.precision_histograms_path)
+            LOGGER.info(
+                "precision histograms written to %s", self.precision_histograms_path
+            )
 
         clean = int((frame["label"] == CLEAN_LABEL).sum())
         tampered = int((frame["label"] == TAMPERED_LABEL).sum())
+        tampered_rows = frame[frame["label"] == TAMPERED_LABEL]
+        attack_distribution = {
+            str(key): int(count)
+            for key, count in tampered_rows["_attack"].value_counts().items()
+        }
         summary = {
             "dataset_path": str(self.output_path),
             "provenance_path": str(self.provenance_path),
+            "precision_histograms_path": str(self.precision_histograms_path),
             "rows": int(frame.shape[0]),
             "columns": list(frame.columns),
             "clean_samples": clean,
             "tampered_samples": tampered,
+            "attack_distribution": attack_distribution,
+            "preset": self.preset,
+            "variant_plan": dict(self.variant_plan),
             "models_requested": [spec.name for spec in self.specs],
             "models_completed": sorted(self.completed),
             "models_failed": self.failures,
@@ -558,6 +710,25 @@ class DatasetBuilder:
         self.failures_path.write_text(
             json.dumps(self.failures, indent=2), encoding="utf-8"
         )
+        # compact run summary next to the dataset itself
+        dataset_summary = {
+            "total_samples": int(frame.shape[0]),
+            "clean_samples": clean,
+            "tampered_samples": tampered,
+            "model_count": int(frame["_base_model"].nunique()),
+            "attack_distribution": attack_distribution,
+            "columns": list(frame.columns),
+            "preset": self.preset,
+            "seed": self.seed,
+            "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        try:
+            self.dataset_summary_path.write_text(
+                json.dumps(dataset_summary, indent=2), encoding="utf-8"
+            )
+            LOGGER.info("dataset summary written to %s", self.dataset_summary_path)
+        except OSError as exc:
+            LOGGER.warning("could not write dataset_summary.json: %s", exc)
         LOGGER.info("summary written to %s", self.summary_path)
 
 
@@ -624,6 +795,15 @@ def print_summary(
     print(f"Dataset shape           : {frame.shape}")
     print(f"Columns                 : {', '.join(frame.columns)}")
     print(f"Distinct models         : {frame['model_name'].nunique()}")
+    print(
+        "Feature groups          : "
+        f"base={len(BASE_FEATURE_COLUMNS)} + weight={len(WEIGHT_FEATURE_COLUMNS)} + "
+        f"stego={len(STEGO_FEATURE_COLUMNS)} + quantization={len(QUANTIZATION_FEATURE_COLUMNS)} + "
+        f"layer={len(LAYER_FEATURE_COLUMNS)} = {len(FEATURE_COLUMNS)}"
+    )
+    if "_attack" in frame.columns:
+        distribution = frame.loc[frame["label"] == TAMPERED_LABEL, "_attack"].value_counts()
+        print("Attack distribution    : " + ", ".join(f"{k}={v}" for k, v in distribution.items()))
     if metadata is not None and not metadata.empty:
         per_category = (
             metadata.drop_duplicates("base_model")
@@ -640,6 +820,10 @@ def print_summary(
         print(f"Models failed           : {len(failures)} ({', '.join(f['model_name'] for f in failures)})")
     if provenance_path:
         print(f"Weights provenance      : {provenance_path} (see MODEL_PROVENANCE.md)")
+        print(
+            "Precision histograms    : "
+            f"{Path(provenance_path).parent / 'precision_histograms.csv'}"
+        )
     print("\nFirst 10 rows:")
     print(frame.head(10).to_string(index=False))
     print("=" * 78 + "\n")
@@ -659,10 +843,16 @@ def print_selection(specs: Sequence[ModelSpec]) -> None:
         )
     print("-" * 100)
     print(registry_summary(specs))
-    estimated_rows = len(specs) * (1 + len(ATTACKS))
+    if args.preset == "v3":
+        per_model = 1 + sum(VARIANT_PLAN.values())
+        plan_text = ", ".join(f"{k}={v}" for k, v in VARIANT_PLAN.items())
+    else:
+        per_model = 1 + len(ATTACKS)
+        plan_text = "fixed attacks A-H"
+    estimated_rows = len(specs) * per_model
     print(
-        f"\nDataset rows produced: {len(specs)} clean + {len(specs) * len(ATTACKS)} tampered "
-        f"= {estimated_rows}"
+        f"\nDataset rows produced: {len(specs)} clean + {len(specs) * (per_model - 1)} tampered "
+        f"= {estimated_rows}  (preset: {args.preset}: {plan_text})"
     )
     print("=" * 100 + "\n")
 
@@ -716,6 +906,23 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         type=int,
         default=None,
         help="cap on the weights analysed per model (recommended for multi-GB LLMs)",
+    )
+    parser.add_argument(
+        "--preset",
+        choices=list(PRESETS),
+        default=DEFAULT_PRESET,
+        help="v3 = randomized attack variants (14 rows/model); legacy = fixed attacks A-H",
+    )
+    parser.add_argument(
+        "--variants",
+        nargs="*",
+        default=None,
+        metavar="FAMILY=COUNT",
+        help=(
+            "v3 only: randomized variants per family, e.g. "
+            "--variants noise=3 lsb=2 quantize=2 final_layer=2 random_layer=2 mixed=2 "
+            "(default: the full 14-row plan)"
+        ),
     )
     parser.add_argument(
         "--resume", action="store_true", help="continue an interrupted run from the checkpoint"
@@ -804,6 +1011,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("Provenance is only read from the local caches - nothing is downloaded here.")
         return 0
 
+    variant_plan: Optional[Dict[str, int]] = None
+    if args.variants:
+        variant_plan = {}
+        try:
+            for item in args.variants:
+                family, sep, raw_count = item.partition("=")
+                if sep != "=" or not raw_count:
+                    raise ValueError(f"--variants expects FAMILY=COUNT, got '{item}'")
+                variant_plan[family.strip()] = int(raw_count)
+        except ValueError as exc:
+            LOGGER.error("%s", exc)
+            return 2
+
     try:
         builder = DatasetBuilder(
             model_names=args.models,
@@ -821,6 +1041,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             providers=args.provider,
             tiers=args.tier,
             max_size_mb=args.max_size_mb,
+            preset=args.preset,
+            variant_plan=variant_plan,
         )
     except KeyError as exc:
         LOGGER.error("%s", exc)
@@ -841,9 +1063,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.train:
         try:
             try:  # script style import (``python dataset_builder.py``)
-                from train_models import resolve_report_path, run_training
+                from train import resolve_report_path, run_training
             except ImportError:  # package style import
-                from .train_models import resolve_report_path, run_training
+                from .train import resolve_report_path, run_training
 
             run_training(args.output, report_path=resolve_report_path(args.output))
         except ImportError as exc:

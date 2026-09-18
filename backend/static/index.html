@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeightShield - Model Tampering Detector</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --accent: #3b6ea5; --clean: #2ea043; --tampered: #d1242f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px;
+  }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  header span { color: var(--muted); font-size: 12px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  button {
+    background: var(--accent); border: none; color: #fff; padding: 8px 14px;
+    border-radius: 6px; cursor: pointer; font-size: 13px;
+  }
+  button:hover { filter: brightness(1.15); }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  select, input[type=number] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 7px 8px; font-size: 13px;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  th { color: var(--muted); font-weight: 600; }
+  .badge { padding: 2px 9px; border-radius: 10px; font-size: 11.5px; font-weight: 600; }
+  .badge.clean { background: rgba(46,160,67,0.18); color: var(--clean); }
+  .badge.tampered { background: rgba(209,36,47,0.18); color: var(--tampered); }
+  .badge.correct { background: rgba(46,160,67,0.18); color: var(--clean); }
+  .badge.wrong { background: rgba(209,36,47,0.18); color: var(--tampered); }
+  .prob-bar { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; height: 14px; width: 130px; overflow: hidden; }
+  .prob-bar .fill { position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, #d29922, var(--tampered)); transition: width 0.25s; }
+  .prob-bar .tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); opacity: 0.7; }
+  .verdict { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+  .verdict .big { font-size: 26px; font-weight: 700; }
+  .verdict .big.clean { color: var(--clean); }
+  .verdict .big.tampered { color: var(--tampered); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 12.5px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  #features { max-height: 260px; overflow-y: auto; margin-top: 8px; }
+  #features label { display: flex; justify-content: space-between; gap: 8px; padding: 2.5px 0; }
+  #features input { width: 130px; }
+  .error { color: var(--tampered); font-size: 12.5px; margin-top: 8px; white-space: pre-wrap; }
+  .summary { margin-top: 10px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 6px; }
+  .summary b { font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡 WeightShield</h1>
+  <span>model tampering detector — test frontend</span>
+  <span id="model-badge" class="muted" style="margin-left:auto"></span>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1 · Pick a sample from the dataset</h2>
+      <p class="muted">Loads labelled rows from <span class="mono">dataset.csv</span> and scores them.</p>
+      <button id="load-samples">Load sample rows</button>
+      <div id="sample-error" class="error"></div>
+      <table id="sample-table" hidden>
+        <thead><tr><th>model</th><th>true</th><th>prediction</th><th>P(tampered)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2 · Random dataset batch</h2>
+      <p class="muted">Score N random rows and measure accuracy against the stored labels.</p>
+      <label>N: <input id="batch-n" type="number" value="10" min="1" max="243" style="width:70px"></label>
+      <button id="run-batch">Run batch</button>
+      <div class="summary" hidden id="batch-summary"></div>
+      <table id="batch-table" hidden>
+        <thead><tr><th>model</th><th>true</th><th>predicted</th><th>P(tampered)</th><th>correct?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>3 · Manual feature editor</h2>
+    <p class="muted">Tweak any of the 27 weight statistics and see the verdict update.</p>
+    <div class="verdict" id="manual-verdict" hidden>
+      <span class="big" id="manual-label"></span>
+      <div>
+        <div>P(tampered) = <b id="manual-prob">–</b></div>
+        <div class="muted">threshold <span id="manual-threshold"></span> · confidence <span id="manual-conf"></span></div>
+      </div>
+    </div>
+    <div id="features"></div>
+    <div id="manual-error" class="error"></div>
+  </section>
+</main>
+
+<script>
+const state = { features: [], threshold: 0.5, debounce: null };
+
+const badge = document.getElementById("model-badge");
+const el = (id) => document.getElementById(id);
+const fmt = (v) => Math.abs(v) >= 1e6 ? v.toExponential(2) : String(Math.round(v * 1e6) / 1e6);
+
+function probBar(prob) {
+  const pct = Math.max(0, Math.min(100, prob * 100));
+  const tickPos = Math.max(0, Math.min(100, state.threshold * 100));
+  return `<div class="prob-bar">
+    <div class="fill" style="width:${pct}%"></div>
+    <div class="tick" style="left:${tickPos}%"></div></div>`;
+}
+
+function labelBadge(label) {
+  return `<span class="badge ${label === 1 ? "tampered" : "clean"}">${label === 1 ? "tampered" : "clean"}</span>`;
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || response.statusText);
+  return payload;
+}
+
+async function init() {
+  try {
+    const info = await api("/api/model-info");
+    state.features = info.features;
+    state.threshold = info.threshold;
+    badge.textContent = `${info.algorithm} · threshold ${info.threshold.toFixed(3)} · CV ROC-AUC ${(info.cv?.mean?.roc_auc ?? 0).toFixed(3)}`;
+    el("manual-threshold").textContent = info.threshold.toFixed(4);
+
+    const container = el("features");
+    for (const feature of info.features) {
+      const row = document.createElement("label");
+      row.innerHTML = `<span class="mono">${feature}</span><input data-feature="${feature}" value="0" type="text">`;
+      container.appendChild(row);
+    }
+    container.addEventListener("input", onManualInput);
+
+    const sample = await api("/api/sample-rows");
+    if (sample.length) fillManual(sample[0].features);
+  } catch (error) {
+    badge.textContent = "model failed to load";
+    el("manual-error").textContent = String(error);
+  }
+}
+
+function fillManual(features) {
+  for (const [name, input] of Object.entries(features)) {
+    const field = document.querySelector(`input[data-feature="${CSS.escape(name)}"]`);
+    if (field) field.value = fmt(features[name]);
+  }
+  scheduleManualPredict();
+}
+
+function readManual() {
+  const values = {};
+  for (const input of document.querySelectorAll("#features input")) {
+    const value = parseFloat(input.value);
+    if (Number.isNaN(value)) throw new Error(`feature '${input.dataset.feature}' is not a number`);
+    values[input.dataset.feature] = value;
+  }
+  return values;
+}
+
+function scheduleManualPredict() {
+  clearTimeout(state.debounce);
+  state.debounce = setTimeout(manualPredict, 250);
+}
+
+async function manualPredict() {
+  try {
+    el("manual-error").textContent = "";
+    const values = readManual();
+    const result = await api("/api/predict-row", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ features: values }),
+    });
+    const verdict = el("manual-verdict");
+    verdict.hidden = false;
+    const big = el("manual-label");
+    big.textContent = result.label_name.toUpperCase();
+    big.className = `big ${result.label_name}`;
+    el("manual-prob").textContent = result.probability.toFixed(4);
+    el("manual-conf").textContent = (result.confidence * 100).toFixed(1) + "%";
+  } catch (error) {
+    el("manual-error").textContent = String(error.message || error);
+  }
+}
+
+el("load-samples").addEventListener("click", async (event) => {
+  const button = event.target;
+  button.disabled = true;
+  el("sample-error").textContent = "";
+  try {
+    const rows = await api("/api/sample-rows");
+    const tbody = el("sample-table").querySelector("tbody");
+    tbody.innerHTML = "";
+    for (const row of rows) {
+      const result = await api("/api/predict-row", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ features: row.features, true_label: row.true_label }),
+      });
+      tbody.insertAdjacentHTML("beforeend", `<tr>
+        <td class="mono">${row.model_name}</td>
+        <td>${labelBadge(row.true_label)}</td>
+        <td>${labelBadge(result.label)} ${result.correct ? '<span class="badge correct">✓</span>' : '<span class="badge wrong">✗</span>'}</td>
+        <td>${probBar(result.probability)} <span class="muted">${result.probability.toFixed(3)}</span></td>
+        <td class="muted">conf ${(result.confidence * 100).toFixed(0)}%</td>
+      </tr>`);
+    }
+    el("sample-table").hidden = false;
+  } catch (error) {
+    el("sample-error").textContent = String(error.message || error);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+el("run-batch").addEventListener("click", async (event) => {
+  const button = event.target;
+  button.disabled = true;
+  try {
+    const n = Math.max(1, Math.min(parseInt(el("batch-n").value || "10", 10), 243));
+    const payload = await api("/api/predict-dataset", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ n }),
+    });
+    el("batch-summary").hidden = false;
+    el("batch-summary").innerHTML =
+      `Accuracy on this sample: <b>${(payload.accuracy * 100).toFixed(1)}%</b> <span class="muted">(${n} rows)</span>`;
+    const tbody = el("batch-table").querySelector("tbody");
+    tbody.innerHTML = "";
+    for (const row of payload.results) {
+      tbody.insertAdjacentHTML("beforeend", `<tr>
+        <td class="mono">${row.model_name}</td>
+        <td>${labelBadge(row.true_label)}</td>
+        <td>${labelBadge(row.predicted_label)}</td>
+        <td>${probBar(row.probability)} <span class="muted">${row.probability.toFixed(3)}</span></td>
+        <td>${row.correct ? '<span class="badge correct">✓</span>' : '<span class="badge wrong">✗</span>'}</td>
+      </tr>`);
+    }
+    el("batch-table").hidden = false;
+  } catch (error) {
+    el("batch-summary").hidden = false;
+    el("batch-summary").innerHTML = `<span class="error">${String(error.message || error)}</span>`;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+init();
+</script>
+</body>
+</html>
