@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-09-18 10:34:47",
+  "dataset": {
+    "rows": 243,
+    "columns": 29,
+    "features": 27,
+    "feature_columns": [
+      "mean",
+      "std",
+      "min",
+      "max",
+      "entropy",
+      "skewness",
+      "kurtosis",
+      "median",
+      "iqr",
+      "range",
+      "l1_norm",
+      "l2_norm",
+      "sparsity",
+      "lsb_entropy",
+      "zero_ratio",
+      "one_ratio",
+      "chi_square",
+      "pattern_score",
+      "unique_values_ratio",
+      "precision_histogram",
+      "precision_low_ratio",
+      "min_decimal_places_median",
+      "decimal_pattern_score",
+      "num_layers",
+      "max_layer_entropy",
+      "mean_layer_entropy",
+      "suspicious_layer_count"
+    ],
+    "architectures": 27
+  },
+  "class_distribution": {
+    "clean_count": 27,
+    "suspicious_count": 216,
+    "total": 243,
+    "clean_pct": 11.111,
+    "suspicious_pct": 88.889,
+    "imbalance_ratio_clean_to_suspicious": 0.125,
+    "per_architecture": {
+      "beit_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "bert_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "convnext_tiny": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "deberta_v3_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "deit_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "densenet121": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "densenet169": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "dinov2_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "distilbert_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "efficientnet_b0": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "efficientnet_b2": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "googlenet": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "mobilenet_v2": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "mobilenet_v3_large": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "mpnet_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "phi_2": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "resnet101": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "resnet18": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "resnet34": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "resnet50": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "roberta_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "shufflenet_v2_x1_0": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "swin_tiny": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "tinyllama_1_1b": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "vgg16": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "vgg19": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      },
+      "vit_base": {
+        "rows": 9,
+        "clean": 1,
+        "suspicious": 8
+      }
+    }
+  },
+  "data_quality": {
+    "duplicates": {
+      "duplicate_feature_rows": 0,
+      "duplicate_model_names": 0,
+      "duplicate_model_name_values": [],
+      "rows_involved_in_duplicates": 0
+    },
+    "missing_values": {
+      "total_missing_cells": 0,
+      "columns_with_missing": {}
+    },
+    "infinite_values": {
+      "total_infinite_cells": 0,
+      "columns_with_infinite": {}
+    }
+  },
+  "notes": [
+    "One row = one checkpoint variant (clean or tampered).",
+    "Every architecture family contributes 1 clean row + tampered variants of the same attacks.",
+    "Rows are grouped by architecture family (base_model); all variants of one architecture stay together in grouped splits."
+  ],
+  "artifacts": {
+    "class_distribution_png": "D:\\CODING\\Hackathons\\WeightShield\\dataset_generator\\evaluation_artifacts\\class_distribution.png",
+    "feature_correlation_png": "D:\\CODING\\Hackathons\\WeightShield\\dataset_generator\\evaluation_artifacts\\feature_correlation.png"
+  }
+}

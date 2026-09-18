@@ -1,10 +1,19 @@
 {
-  "version": "weightshield-detector-1.0",
-  "trained_at": "2026-09-17 23:43:34",
+  "version": "weightshield-detector-2.0",
+  "trained_at": "2026-09-18 10:35:36",
   "dataset": "D:\\CODING\\Hackathons\\WeightShield\\dataset_generator\\dataset.csv",
-  "algorithm": "extra_trees[signed_log]",
-  "transform": "signed_log",
-  "threshold": 0.7633333333333334,
+  "algorithm": "random_forest",
+  "transform": "raw",
+  "threshold": 0.77,
+  "metrics": {
+    "accuracy": 0.8395061728395061,
+    "precision": 0.9402985074626866,
+    "recall": 0.875,
+    "f1": 0.9064748201438849,
+    "roc_auc": 0.8526234567901234,
+    "specificity": 0.5555555555555556,
+    "balanced_accuracy": 0.7152777777777778
+  },
   "feature_columns": [
     "mean",
     "std",
@@ -36,33 +45,31 @@
   ],
   "n_features": 27,
   "cv": {
-    "candidate": "extra_trees[signed_log]",
-    "transform": "signed_log",
-    "mean": {
-      "accuracy": 0.9088888888888889,
-      "precision": 0.907161601501224,
-      "recall": 1.0,
-      "f1": 0.951286684971018,
-      "roc_auc": 0.9059027777777777,
-      "clean_specificity": 0.18,
-      "macro_f1": 0.6208814377236043
-    },
-    "std": {
-      "accuracy": 0.011851851851851869,
-      "precision": 0.010926002165008619,
-      "recall": 0.0,
-      "f1": 0.006019299339626403,
-      "roc_auc": 0.039877222837536856,
-      "clean_specificity": 0.10666666666666666,
-      "macro_f1": 0.08422408327108902
-    },
-    "oof_roc_auc": 0.8971193415637859,
-    "production_threshold": 0.7633333333333334
+    "best_model": "random_forest",
+    "oof_roc_auc": 0.8944615912208504,
+    "split": "GroupShuffleSplit(architecture)"
+  },
+  "risk_levels": {
+    "LOW": [
+      0,
+      30
+    ],
+    "MEDIUM": [
+      31,
+      60
+    ],
+    "HIGH": [
+      61,
+      80
+    ],
+    "CRITICAL": [
+      81,
+      100
+    ]
   },
   "files": {
     "model": "weightshield_detector.pkl",
     "metadata": "model_metadata.json",
     "predict": "predict.py"
-  },
-  "usage": "import joblib; bundle = joblib.load(<pkl>); x = [[<27 feature values>]]; x_t = np.sign(x) * np.log1p(np.abs(x)) if bundle['transform'] == 'signed_log' else x; p = bundle['model'].predict_proba(x_t)[0, 1]; label = int(p >= bundle['threshold'])"
+  }
 }

@@ -23,10 +23,19 @@ scipy>=1.10
 scikit-learn>=1.3
 tqdm>=4.65
 
-# train.py plots (confusion_matrix.png / feature_importance.png).
+# train.py plots (confusion_matrix.png / feature_importance.png) and the
+# dataset_analysis.py / evaluate_models.py charts (class distribution,
+# correlation heatmap, model comparison, threshold curve, SHAP summary).
 matplotlib>=3.7
+seaborn>=0.13
 
 # train.py XGBoost detector. Strictly optional: train.py automatically skips
 # the XGBoost detector with a note when the package is not installed.
 #   pip install xgboost
 xgboost>=2.0 ; python_version >= "3.9"
+
+# evaluate_models.py - optional gradient-boosting + explainability extras.
+# Each import degrades gracefully: without them the corresponding candidate or
+# chart is skipped with a note.
+lightgbm>=4.0 ; python_version >= "3.9"
+shap>=0.45

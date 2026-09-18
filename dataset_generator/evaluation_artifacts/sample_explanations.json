@@ -1,0 +1,187 @@
+[
+  {
+    "model_name": "resnet34_quantize_3dp",
+    "true_label": 1,
+    "risk_score": 100.0,
+    "top_reasons": [
+      {
+        "feature": "chi_square",
+        "shap_value": 0.03314851151469232,
+        "feature_value": 665561.028804527,
+        "description": "High chi_square (biased LSB bit plane)"
+      },
+      {
+        "feature": "decimal_pattern_score",
+        "shap_value": 0.031707517053511464,
+        "feature_value": 9.0,
+        "description": "Abnormal decimal_pattern_score (structured digits)"
+      },
+      {
+        "feature": "precision_histogram",
+        "shap_value": 0.030334181510625058,
+        "feature_value": 0.3754983495236863,
+        "description": "Abnormal precision_histogram entropy"
+      },
+      {
+        "feature": "min_decimal_places_median",
+        "shap_value": 0.02317946463329766,
+        "feature_value": 3.0,
+        "description": "Abnormal min_decimal_places_median"
+      },
+      {
+        "feature": "one_ratio",
+        "shap_value": 0.02243634215885777,
+        "feature_value": 0.3764893629505541,
+        "description": "Biased LSB one_ratio"
+      }
+    ]
+  },
+  {
+    "model_name": "distilbert_base_quantize_3dp",
+    "true_label": 1,
+    "risk_score": 100.0,
+    "top_reasons": [
+      {
+        "feature": "chi_square",
+        "shap_value": 0.032486045646957486,
+        "feature_value": 769110.4155188442,
+        "description": "High chi_square (biased LSB bit plane)"
+      },
+      {
+        "feature": "precision_histogram",
+        "shap_value": 0.0277846676574048,
+        "feature_value": 0.4569394551065319,
+        "description": "Abnormal precision_histogram entropy"
+      },
+      {
+        "feature": "decimal_pattern_score",
+        "shap_value": 0.027328329322699574,
+        "feature_value": 9.0,
+        "description": "Abnormal decimal_pattern_score (structured digits)"
+      },
+      {
+        "feature": "one_ratio",
+        "shap_value": 0.02241879461626013,
+        "feature_value": 0.424231472080612,
+        "description": "Biased LSB one_ratio"
+      },
+      {
+        "feature": "zero_ratio",
+        "shap_value": 0.020687489467142463,
+        "feature_value": 0.575768527919388,
+        "description": "Biased LSB zero_ratio"
+      }
+    ]
+  },
+  {
+    "model_name": "beit_base_quantize_3dp",
+    "true_label": 1,
+    "risk_score": 100.0,
+    "top_reasons": [
+      {
+        "feature": "chi_square",
+        "shap_value": 0.0317227078198357,
+        "feature_value": 1490988.7503800374,
+        "description": "High chi_square (biased LSB bit plane)"
+      },
+      {
+        "feature": "precision_histogram",
+        "shap_value": 0.029852679078180698,
+        "feature_value": 0.4373002452692154,
+        "description": "Abnormal precision_histogram entropy"
+      },
+      {
+        "feature": "decimal_pattern_score",
+        "shap_value": 0.029100430346147732,
+        "feature_value": 8.999999999999998,
+        "description": "Abnormal decimal_pattern_score (structured digits)"
+      },
+      {
+        "feature": "one_ratio",
+        "shap_value": 0.023000419443534762,
+        "feature_value": 0.4147414344155666,
+        "description": "Biased LSB one_ratio"
+      },
+      {
+        "feature": "precision_low_ratio",
+        "shap_value": 0.022330412614807452,
+        "feature_value": 1.0,
+        "description": "Abnormal precision_low_ratio (decimal re-quantisation)"
+      }
+    ]
+  },
+  {
+    "model_name": "densenet121_lsb",
+    "true_label": 1,
+    "risk_score": 100.0,
+    "top_reasons": [
+      {
+        "feature": "chi_square",
+        "shap_value": 0.03716533357785844,
+        "feature_value": 12588.290908134742,
+        "description": "High chi_square (biased LSB bit plane)"
+      },
+      {
+        "feature": "decimal_pattern_score",
+        "shap_value": 0.03040217191683799,
+        "feature_value": 8.998773522404218,
+        "description": "Abnormal decimal_pattern_score (structured digits)"
+      },
+      {
+        "feature": "precision_histogram",
+        "shap_value": 0.027815895393117292,
+        "feature_value": 1.1158642955870346,
+        "description": "Abnormal precision_histogram entropy"
+      },
+      {
+        "feature": "one_ratio",
+        "shap_value": 0.024223325105132667,
+        "feature_value": 0.4720595487456502,
+        "description": "Biased LSB one_ratio"
+      },
+      {
+        "feature": "precision_low_ratio",
+        "shap_value": 0.023064980553817803,
+        "feature_value": 0.8961938399620818,
+        "description": "Abnormal precision_low_ratio (decimal re-quantisation)"
+      }
+    ]
+  },
+  {
+    "model_name": "beit_base_lsb",
+    "true_label": 1,
+    "risk_score": 100.0,
+    "top_reasons": [
+      {
+        "feature": "chi_square",
+        "shap_value": 0.03469648435676997,
+        "feature_value": 703.715992696717,
+        "description": "High chi_square (biased LSB bit plane)"
+      },
+      {
+        "feature": "decimal_pattern_score",
+        "shap_value": 0.029727458609121033,
+        "feature_value": 8.990338800749553,
+        "description": "Abnormal decimal_pattern_score (structured digits)"
+      },
+      {
+        "feature": "precision_histogram",
+        "shap_value": 0.026991303323961803,
+        "feature_value": 1.070391455127299,
+        "description": "Abnormal precision_histogram entropy"
+      },
+      {
+        "feature": "precision_low_ratio",
+        "shap_value": 0.02311094618747423,
+        "feature_value": 0.9001687663251658,
+        "description": "Abnormal precision_low_ratio (decimal re-quantisation)"
+      },
+      {
+        "feature": "one_ratio",
+        "shap_value": 0.022881426945112558,
+        "feature_value": 0.4981477502330809,
+        "description": "Biased LSB one_ratio"
+      }
+    ]
+  }
+]
